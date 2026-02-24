@@ -33,7 +33,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
       body: Consumer<ProjectsProvider>(
         builder: (context, projectsProvider, _) {
           if (projectsProvider.isLoading && projectsProvider.projects.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator.adaptive());
           }
 
           if (projectsProvider.projects.isEmpty) {
@@ -49,7 +49,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             );
           }
 
-          return RefreshIndicator(
+          return RefreshIndicator.adaptive(
             onRefresh: () => projectsProvider.loadProjects(),
             child: ListView.builder(
               padding: const EdgeInsets.all(16),

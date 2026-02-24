@@ -7,6 +7,7 @@ import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provid
 import 'package:feedback_to_vfd/features/users/presentation/screens/login_screen.dart';
 import 'package:feedback_to_vfd/injection_container.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -23,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _checkAuth() async {
-    final authProvider = sl<AuthProvider>();
+    final authProvider = context.read<AuthProvider>();
     await authProvider.initializeAuth();
 
     if (mounted) {

@@ -1,8 +1,3 @@
-import 'package:feedback_to_vfd/features/users/data/data_sources/users_api_service.dart';
-import 'package:feedback_to_vfd/features/users/data/repository/auth_repository_impl.dart';
-import 'package:feedback_to_vfd/features/users/domain/repostitory/auth_repository.dart';
-import 'package:feedback_to_vfd/features/users/domain/usecases/user_login_usecase.dart';
-import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
 import 'package:feedback_to_vfd/features/projects/data/data_sources/projects_api_service.dart';
 import 'package:feedback_to_vfd/features/projects/data/repository/projects_repository_impl.dart';
 import 'package:feedback_to_vfd/features/projects/domain/repository/projects_repository.dart';
@@ -12,6 +7,11 @@ import 'package:feedback_to_vfd/features/projects/domain/usecases/get_clients_us
 import 'package:feedback_to_vfd/features/projects/domain/usecases/get_project_members_usecase.dart';
 import 'package:feedback_to_vfd/features/projects/domain/usecases/get_projects_usecase.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
+import 'package:feedback_to_vfd/features/users/data/data_sources/users_api_service.dart';
+import 'package:feedback_to_vfd/features/users/data/repository/auth_repository_impl.dart';
+import 'package:feedback_to_vfd/features/users/domain/repostitory/auth_repository.dart';
+import 'package:feedback_to_vfd/features/users/domain/usecases/user_login_usecase.dart';
+import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -21,6 +21,9 @@ Future<void> getDependencies() async {
   sl
     ..registerLazySingleton<SupabaseClient>(
       () => Supabase.instance.client,
+    )
+    ..registerLazySingleton(
+      () => AuthProvider(loginUserUsecase: sl()),
     )
     // Data Sources
     ..registerLazySingleton<UsersApiService>(
@@ -40,7 +43,7 @@ Future<void> getDependencies() async {
       () => ProjectsRepositoryImpl(sl()),
     )
     // Use Cases
-    ..registerLazySingleton(
+    ..registerLazySingleton<UserLoginUsecase>(
       () => UserLoginUsecase(sl()),
     )
     ..registerLazySingleton(
@@ -59,9 +62,6 @@ Future<void> getDependencies() async {
       () => GetClientsUsecase(sl()),
     )
     // Providers
-    ..registerLazySingleton(
-      () => AuthProvider(loginUserUsecase: sl()),
-    )
     ..registerLazySingleton(
       () => ProjectsProvider(
         getProjectsUsecase: sl(),

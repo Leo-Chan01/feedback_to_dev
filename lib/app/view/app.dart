@@ -16,8 +16,18 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => sl<AuthProvider>()),
-        ChangeNotifierProvider(create: (_) => sl<ProjectsProvider>()),
+        ChangeNotifierProvider(
+          create: (_) => AuthProvider(loginUserUsecase: sl()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ProjectsProvider(
+            getProjectsUsecase: sl(),
+            createProjectUsecase: sl(),
+            assignMemberUsecase: sl(),
+            getProjectMembersUsecase: sl(),
+            getClientsUsecase: sl(),
+          ),
+        ),
       ],
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -32,6 +42,7 @@ class App extends StatelessWidget {
                 builder: (context, child) {
                   return MaterialApp.router(
                     title: 'Feedback to YFD',
+                    debugShowCheckedModeBanner: false,
                     scaffoldMessengerKey: GlobalSnackBar.scaffoldMessengerKey,
                     theme: AppTheme.instance.darkTheme,
                     themeMode: ThemeMode.dark,

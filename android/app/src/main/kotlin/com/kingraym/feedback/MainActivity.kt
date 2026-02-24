@@ -1,4 +1,4 @@
-package com.example.verygoodcore.feedback_to_vfd
+package com.kingraym.feedback
 
 import io.flutter.embedding.android.FlutterActivity
 
