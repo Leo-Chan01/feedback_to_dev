@@ -3,26 +3,27 @@ import 'package:feedback_to_vfd/features/dashboard/presentation/screen/dashboard
 import 'package:feedback_to_vfd/features/dashboard/presentation/screen/feedback_form_screen.dart';
 import 'package:feedback_to_vfd/features/main/presentation/screen/main_screen.dart';
 import 'package:feedback_to_vfd/features/onboarding/splash_screen.dart';
-import 'package:feedback_to_vfd/features/users/presentation/screens/login_screen.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/screens/projects_screen.dart';
+import 'package:feedback_to_vfd/features/users/presentation/screens/login_screen.dart';
 import 'package:feedback_to_vfd/features/users/presentation/screens/profile_screen.dart';
 
 class AppRoutes {
-  static String splashRoute = '/';
-  static String dashboardRoute = '/dashboard';
-  static String projectsRoute = '/projects';
-  static String feedbackRoute = '/feedback';
-  static String profileRoute = '/profile';
+  // static String splashRoute = '/';
+  // static String dashboardRoute = '/dashboard';
+  // static String projectsRoute = '/projects';
+  // static String feedbackRoute = '/feedback';
+  // static String profileRoute = '/profile';
 
   static final GoRouter router = GoRouter(
     debugLogDiagnostics: kDebugMode,
-    initialLocation: AppRoutes.splashRoute,
+    initialLocation: SplashScreen.path,
     redirect: (context, state) {
       return null;
     },
     routes: [
       GoRoute(
-        path: AppRoutes.splashRoute,
+        path: SplashScreen.path,
+        name: SplashScreen.name,
         builder: (context, state) => SplashScreen(
           key: state.pageKey,
         ),
@@ -45,7 +46,7 @@ class AppRoutes {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.dashboardRoute,
+                path: DashboardScreen.path,
                 name: DashboardScreen.name,
                 builder: (context, state) => const DashboardScreen(),
               ),
@@ -54,8 +55,8 @@ class AppRoutes {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.projectsRoute,
-                name: 'Projects',
+                path: ProjectsScreen.path,
+                name: ProjectsScreen.name,
                 builder: (context, state) => const ProjectsScreen(),
               ),
             ],
@@ -63,7 +64,7 @@ class AppRoutes {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.feedbackRoute,
+                path: FeedbackFormScreen.path,
                 name: FeedbackFormScreen.name,
                 builder: (context, state) => const FeedbackFormScreen(),
               ),
@@ -72,8 +73,8 @@ class AppRoutes {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: AppRoutes.profileRoute,
-                name: 'Profile',
+                path: ProfileScreen.path,
+                name: ProfileScreen.name,
                 builder: (context, state) => const ProfileScreen(),
               ),
             ],

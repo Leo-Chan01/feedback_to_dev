@@ -6,11 +6,13 @@ import 'package:provider/provider.dart';
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
+  static const String path = '/profile';
+  static const String name = 'Profile';
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Profile'),
         actions: [
           IconButton(
             onPressed: () => context.read<AuthProvider>().logout(),

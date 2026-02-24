@@ -1,10 +1,10 @@
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
-import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
 
 class WelcomeHeader extends StatelessWidget {
   const WelcomeHeader({
-    required this.userName, super.key,
+    required this.userName,
+    super.key,
   });
 
   final String userName;
@@ -14,7 +14,6 @@ class WelcomeHeader extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
-        color: AppColors.yfdBackgrundColor,
         border: Border(
           bottom: BorderSide(
             color: AppColors.yfdGrey04,

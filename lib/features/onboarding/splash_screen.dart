@@ -12,6 +12,9 @@ import 'package:provider/provider.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
+  static const String path = '/';
+  static const String name = 'Splash';
+
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }

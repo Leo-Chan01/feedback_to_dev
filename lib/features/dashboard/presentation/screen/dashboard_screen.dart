@@ -35,7 +35,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
         final isAdmin = user?.role == 'admin';
 
         return Scaffold(
-          backgroundColor: AppColors.yfdBackgrundColor,
           body: SafeArea(
             child: SingleChildScrollView(
               child: Column(

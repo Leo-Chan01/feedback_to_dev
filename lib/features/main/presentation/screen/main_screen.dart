@@ -43,55 +43,43 @@ class _MainScreenState extends State<MainScreen> {
 
     return Scaffold(
       body: widget.shell,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.yfdBackgrundColor,
-          border: Border(
-            top: BorderSide(
-              color: AppColors.yfdGrey04,
-            ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: branchIndexToUiIndex(widget.shell.currentIndex),
+        onTap: (index) {
+          widget.shell.goBranch(
+            uiIndexToBranchIndex(index),
+            initialLocation:
+                uiIndexToBranchIndex(index) == widget.shell.currentIndex,
+          );
+        },
+        selectedItemColor: AppColors.yfdPrimary,
+        unselectedItemColor: AppColors.yfdDarkGrey03,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
+        type: BottomNavigationBarType.fixed,
+        items: [
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard_outlined),
+            activeIcon: Icon(Icons.dashboard),
+            label: 'Dashboard',
           ),
-        ),
-        child: BottomNavigationBar(
-          currentIndex: branchIndexToUiIndex(widget.shell.currentIndex),
-          onTap: (index) {
-            widget.shell.goBranch(
-              uiIndexToBranchIndex(index),
-              initialLocation:
-                  uiIndexToBranchIndex(index) == widget.shell.currentIndex,
-            );
-          },
-          backgroundColor: AppColors.yfdBackgrundColor,
-          selectedItemColor: AppColors.yfdPrimary,
-          unselectedItemColor: AppColors.yfdDarkGrey03,
-          showSelectedLabels: true,
-          showUnselectedLabels: true,
-          type: BottomNavigationBarType.fixed,
-          elevation: 0,
-          items: [
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.folder_outlined),
+            activeIcon: Icon(Icons.folder),
+            label: 'Projects',
+          ),
+          if (!isAdmin)
             const BottomNavigationBarItem(
-              icon: Icon(Icons.dashboard_outlined),
-              activeIcon: Icon(Icons.dashboard),
-              label: 'Dashboard',
+              icon: Icon(Icons.add_circle_outline),
+              activeIcon: Icon(Icons.add_circle),
+              label: 'Feedback',
             ),
-            const BottomNavigationBarItem(
-              icon: Icon(Icons.folder_outlined),
-              activeIcon: Icon(Icons.folder),
-              label: 'Projects',
-            ),
-            if (!isAdmin)
-              const BottomNavigationBarItem(
-                icon: Icon(Icons.add_circle_outline),
-                activeIcon: Icon(Icons.add_circle),
-                label: 'Feedback',
-              ),
-            const BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline),
-              activeIcon: Icon(Icons.person),
-              label: 'Profile',
-            ),
-          ],
-        ),
+          const BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
       ),
     );
   }

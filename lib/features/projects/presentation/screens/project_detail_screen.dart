@@ -9,6 +9,9 @@ class ProjectDetailScreen extends StatefulWidget {
   const ProjectDetailScreen({required this.project, super.key});
   final ProjectEntity project;
 
+  static const String path = '/project-detail-screen';
+  static const String name = 'ProjectDetailScreen';
+
   @override
   State<ProjectDetailScreen> createState() => _ProjectDetailScreenState();
 }
