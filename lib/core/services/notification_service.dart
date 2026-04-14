@@ -21,15 +21,20 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
+  bool _initialized = false;
+
   Future<void> initializeNotifications({bool isDev = false}) async {
+    if (_initialized) {
+      return;
+    }
+
     // Only enable debug logging in development mode
     if (isDev) {
       OneSignal.Debug.setLogLevel(OSLogLevel.verbose);
     }
 
-    OneSignal.initialize('e4053b50-f0e0-4d4f-8f44-76edf1060f8f');
-    Future<void>.delayed(const Duration(milliseconds: 100));
-    OneSignal.Notifications.requestPermission(true);
+    OneSignal.initialize('e28b7aca-f093-4262-9019-3369d29be7dd');
+    await OneSignal.Notifications.requestPermission(true);
     OneSignal.User.pushSubscription.optIn();
 
     OneSignal.User.addObserver((state) {
@@ -69,6 +74,30 @@ class NotificationService {
     });
 
     await OneSignal.Notifications.lifecycleInit();
+    _initialized = true;
+  }
+
+  Future<void> loginUser(String externalId) async {
+    if (!_initialized) {
+      return;
+    }
+
+    await OneSignal.login(externalId);
+  }
+
+  Future<void> logoutUser() async {
+    if (!_initialized) {
+      return;
+    }
+
+    await OneSignal.logout();
+  }
+
+  Future<void> showFeedbackNotification({
+    required String title,
+    required String body,
+  }) {
+    return _showLocalNotification(title, body);
   }
 
   Future<void> _showLocalNotification(String? title, String? body) async {
@@ -90,7 +119,7 @@ class NotificationService {
       iOS: iosDetails,
     );
 
-    await FlutterLocalNotificationsPlugin().show(
+    await flutterLocalNotificationsPlugin.show(
       id: 0,
       title: title,
       body: body,

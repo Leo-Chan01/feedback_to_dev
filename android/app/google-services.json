@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "215603432137",
+    "project_id": "phenomenalephraim",
+    "storage_bucket": "phenomenalephraim.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:215603432137:android:3307f8edcfa29e6c3d5b18",
+        "android_client_info": {
+          "package_name": "com.kingraym.feedback"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQmfUrUn_X08uj3P71NYOT19BBw3AQxzs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

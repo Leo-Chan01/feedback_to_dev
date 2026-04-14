@@ -1,3 +1,10 @@
+import 'package:feedback_to_vfd/features/feedback/data/data_sources/feedback_api_service.dart';
+import 'package:feedback_to_vfd/features/feedback/data/repository/feedback_repository_impl.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/repository/feedback_repository.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/usecases/create_feedback_usecase.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/usecases/get_feedback_usecase.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/usecases/update_feedback_status_usecase.dart';
+import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_provider.dart';
 import 'package:feedback_to_vfd/features/projects/data/data_sources/projects_api_service.dart';
 import 'package:feedback_to_vfd/features/projects/data/repository/projects_repository_impl.dart';
 import 'package:feedback_to_vfd/features/projects/domain/repository/projects_repository.dart';
@@ -18,6 +25,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 GetIt sl = GetIt.instance;
 
 Future<void> getDependencies() async {
+  if (sl.isRegistered<SupabaseClient>()) {
+    return;
+  }
+
   sl
     ..registerLazySingleton<SupabaseClient>(
       () => Supabase.instance.client,
@@ -32,6 +43,9 @@ Future<void> getDependencies() async {
     ..registerLazySingleton<ProjectsApiService>(
       () => ProjectsApiServiceImpl(sl()),
     )
+    ..registerLazySingleton<FeedbackApiService>(
+      () => FeedbackApiServiceImpl(sl()),
+    )
     // Repositories
     ..registerLazySingleton<AuthRepository>(
       () => AuthRepositoryImpl(
@@ -41,6 +55,9 @@ Future<void> getDependencies() async {
     )
     ..registerLazySingleton<ProjectsRepository>(
       () => ProjectsRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<FeedbackRepository>(
+      () => FeedbackRepositoryImpl(sl()),
     )
     // Use Cases
     ..registerLazySingleton<UserLoginUsecase>(
@@ -61,6 +78,15 @@ Future<void> getDependencies() async {
     ..registerLazySingleton(
       () => GetClientsUsecase(sl()),
     )
+    ..registerLazySingleton(
+      () => GetFeedbackUsecase(sl()),
+    )
+    ..registerLazySingleton(
+      () => CreateFeedbackUsecase(sl()),
+    )
+    ..registerLazySingleton(
+      () => UpdateFeedbackStatusUsecase(sl()),
+    )
     // Providers
     ..registerLazySingleton(
       () => ProjectsProvider(
@@ -69,6 +95,14 @@ Future<void> getDependencies() async {
         assignMemberUsecase: sl(),
         getProjectMembersUsecase: sl(),
         getClientsUsecase: sl(),
+      ),
+    )
+    ..registerLazySingleton(
+      () => FeedbackProvider(
+        getFeedbackUsecase: sl(),
+        createFeedbackUsecase: sl(),
+        updateFeedbackStatusUsecase: sl(),
+        supabase: sl(),
       ),
     );
 }

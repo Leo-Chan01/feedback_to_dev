@@ -1,14 +1,19 @@
 import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
+import 'package:intl/intl.dart';
 
 class FeedbackSummaryList extends StatelessWidget {
   const FeedbackSummaryList({
     required this.feedbacks,
+    this.canUpdateStatus = false,
+    this.onStatusChanged,
     super.key,
   });
 
   final List<FeedbackItem> feedbacks;
+  final bool canUpdateStatus;
+  final void Function(FeedbackItem feedback, String status)? onStatusChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -89,24 +94,65 @@ class FeedbackSummaryList extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        feedback.date,
+                        DateFormat('MMM d, HH:mm').format(feedback.createdAt),
                         style: 10.w400.copyWith(color: AppColors.yfdDarkGrey03),
                       ),
                       4.vertSpacing,
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.w,
-                          vertical: 4.h,
+                      if (canUpdateStatus && onStatusChanged != null)
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 8.w),
+                          decoration: BoxDecoration(
+                            color: feedback.statusColor.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(4.r),
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
+                              value: feedback.rawStatus,
+                              dropdownColor: AppColors.yfdGrey06,
+                              iconEnabledColor: feedback.statusColor,
+                              style: 10.w600.copyWith(
+                                color: feedback.statusColor,
+                              ),
+                              items: const [
+                                DropdownMenuItem(
+                                  value: 'pending',
+                                  child: Text('Pending'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'in_progress',
+                                  child: Text('In Progress'),
+                                ),
+                                DropdownMenuItem(
+                                  value: 'resolved',
+                                  child: Text('Resolved'),
+                                ),
+                              ],
+                              onChanged: (value) {
+                                if (value != null &&
+                                    value != feedback.rawStatus) {
+                                  onStatusChanged!(feedback, value);
+                                }
+                              },
+                            ),
+                          ),
+                        )
+                      else
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 4.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: feedback.statusColor.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(4.r),
+                          ),
+                          child: Text(
+                            feedback.statusLabel,
+                            style: 10.w600.copyWith(
+                              color: feedback.statusColor,
+                            ),
+                          ),
                         ),
-                        decoration: BoxDecoration(
-                          color: feedback.statusColor.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(4.r),
-                        ),
-                        child: Text(
-                          feedback.statusLabel,
-                          style: 10.w600.copyWith(color: feedback.statusColor),
-                        ),
-                      ),
                     ],
                   ),
                 ],
@@ -120,18 +166,21 @@ class FeedbackSummaryList extends StatelessWidget {
 }
 
 class FeedbackItem {
-
   FeedbackItem({
+    required this.id,
     required this.title,
     required this.projectName,
-    required this.date,
+    required this.createdAt,
+    required this.rawStatus,
     required this.statusLabel,
     required this.statusColor,
     required this.icon,
   });
+  final String id;
   final String title;
   final String projectName;
-  final String date;
+  final DateTime createdAt;
+  final String rawStatus;
   final String statusLabel;
   final Color statusColor;
   final IconData icon;

@@ -5,7 +5,6 @@ import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/screen/dashboard_screen.dart';
 import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
 import 'package:feedback_to_vfd/features/users/presentation/screens/login_screen.dart';
-import 'package:feedback_to_vfd/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

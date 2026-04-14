@@ -1,4 +1,5 @@
 import 'package:feedback_to_vfd/core/utils/app_routes.dart';
+import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_provider.dart';
 import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
 import 'package:feedback_to_vfd/injection_container.dart';
@@ -16,17 +17,14 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => AuthProvider(loginUserUsecase: sl()),
+        ChangeNotifierProvider<AuthProvider>.value(
+          value: sl<AuthProvider>(),
         ),
-        ChangeNotifierProvider(
-          create: (_) => ProjectsProvider(
-            getProjectsUsecase: sl(),
-            createProjectUsecase: sl(),
-            assignMemberUsecase: sl(),
-            getProjectMembersUsecase: sl(),
-            getClientsUsecase: sl(),
-          ),
+        ChangeNotifierProvider<ProjectsProvider>.value(
+          value: sl<ProjectsProvider>(),
+        ),
+        ChangeNotifierProvider<FeedbackProvider>.value(
+          value: sl<FeedbackProvider>(),
         ),
       ],
       child: LayoutBuilder(

@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:feedback_to_vfd/core/error/provider_error_handling_mixin.dart';
+import 'package:feedback_to_vfd/core/services/notification_service.dart';
 import 'package:feedback_to_vfd/core/utils/app_routes.dart';
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/screen/dashboard_screen.dart';
@@ -29,6 +31,7 @@ class AuthProvider extends ChangeNotifier with ProviderErrorHandling {
       (user) {
         if (user != null) {
           _currentUser = user;
+          unawaited(NotificationService.instance.loginUser(user.id ?? ''));
           notifyListeners();
         }
       },
@@ -37,6 +40,7 @@ class AuthProvider extends ChangeNotifier with ProviderErrorHandling {
 
   Future<void> logout() async {
     await sl<AuthRepository>().logout();
+    await NotificationService.instance.logoutUser();
     _currentUser = null;
     notifyListeners();
     AppRoutes.router.goNamed(LoginScreen.name);
@@ -56,6 +60,7 @@ class AuthProvider extends ChangeNotifier with ProviderErrorHandling {
       },
       (data) {
         _currentUser = data;
+        unawaited(NotificationService.instance.loginUser(data.id ?? ''));
         AppRoutes.router.goNamed(DashboardScreen.name);
         notifyListeners();
       },

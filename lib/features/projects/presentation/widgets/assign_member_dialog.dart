@@ -13,8 +13,8 @@ class AssignMemberDialog extends StatefulWidget {
 
 class _AssignMemberDialogState extends State<AssignMemberDialog> {
   UserEntity? _selectedUser;
-  String _selectedRole = 'member';
-  final List<String> _roles = ['member', 'manager', 'viewer'];
+  String _selectedRole = 'client';
+  final List<String> _roles = ['client', 'manager', 'viewer'];
 
   @override
   void initState() {
