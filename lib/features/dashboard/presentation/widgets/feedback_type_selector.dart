@@ -1,13 +1,15 @@
-import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
-import 'package:flutter/material.dart';
 
 class FeedbackTypeSelector extends StatelessWidget {
   const FeedbackTypeSelector({
-    required this.onTypeSelected, super.key,
+    required this.selectedType,
+    required this.onTypeSelected,
+    super.key,
   });
 
+  final String selectedType;
   final void Function(String) onTypeSelected;
 
   @override
@@ -15,76 +17,49 @@ class FeedbackTypeSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            'New Feedback',
-            style: 16.w600.copyWith(color: AppColors.yfdWhite),
-          ),
+        Text(
+          context.l10n.feedbackFormTypeTitle,
+          style: 16.w600.copyWith(color: AppColors.yfdWhite),
+        ),
+        6.vertSpacing,
+        Text(
+          context.l10n.feedbackFormTypeHelper,
+          style: 12.w400.copyWith(color: AppColors.yfdDarkGrey03),
         ),
         16.vertSpacing,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              _TypeCard(
-                icon: Icons.mic_none_outlined,
-                label: 'Voice',
-                color: AppColors.yfdPrimary,
-                onTap: () => onTypeSelected('voice'),
-              ),
-              12.horizSpacing,
-              _TypeCard(
-                icon: Icons.videocam_outlined,
-                label: 'Video',
-                color: AppColors.yfdButtonBlue,
-                onTap: () => onTypeSelected('video'),
-              ),
-              12.horizSpacing,
-              _TypeCard(
-                icon: Icons.photo_outlined,
-                label: 'Gallery',
-                color: AppColors.yfdGreenPure,
-                onTap: () => onTypeSelected('gallery'),
-              ),
-              12.horizSpacing,
-              _TypeCard(
-                icon: Icons.edit_outlined,
-                label: 'Text',
-                color: AppColors.yfdPrimary,
-                onTap: () => onTypeSelected('text'),
-              ),
-            ],
-          ),
-        ),
-        16.vertSpacing,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: AppColors.yfdPrimary),
-              borderRadius: BorderRadius.circular(12),
+        Wrap(
+          spacing: 12.w,
+          runSpacing: 12.h,
+          children: [
+            _TypeCard(
+              isSelected: selectedType == 'voice',
+              icon: Icons.mic_none_outlined,
+              label: context.l10n.feedbackFormTypeVoice,
+              color: AppColors.yfdPrimary,
+              onTap: () => onTypeSelected('voice'),
             ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: InkWell(
-                onTap: () => onTypeSelected('form'),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'To use my feedback form ',
-                      style: 12.w400.copyWith(color: AppColors.yfdDarkGrey03),
-                    ),
-                    Text(
-                      'Click here',
-                      style: 12.w600.copyWith(color: AppColors.yfdPrimary),
-                    ),
-                  ],
-                ),
-              ),
+            _TypeCard(
+              isSelected: selectedType == 'video',
+              icon: Icons.videocam_outlined,
+              label: context.l10n.feedbackFormTypeVideo,
+              color: AppColors.yfdButtonBlue,
+              onTap: () => onTypeSelected('video'),
             ),
-          ),
+            _TypeCard(
+              isSelected: selectedType == 'gallery',
+              icon: Icons.photo_outlined,
+              label: context.l10n.feedbackFormTypeGallery,
+              color: AppColors.yfdGreenPure,
+              onTap: () => onTypeSelected('gallery'),
+            ),
+            _TypeCard(
+              isSelected: selectedType == 'text',
+              icon: Icons.edit_outlined,
+              label: context.l10n.feedbackFormTypeText,
+              color: AppColors.yfdPrimary,
+              onTap: () => onTypeSelected('text'),
+            ),
+          ],
         ),
       ],
     );
@@ -93,12 +68,14 @@ class FeedbackTypeSelector extends StatelessWidget {
 
 class _TypeCard extends StatelessWidget {
   const _TypeCard({
+    required this.isSelected,
     required this.icon,
     required this.label,
     required this.color,
     required this.onTap,
   });
 
+  final bool isSelected;
   final IconData icon;
   final String label;
   final Color color;
@@ -106,32 +83,37 @@ class _TypeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          decoration: BoxDecoration(
-            color: AppColors.yfdGrey06,
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: AppColors.yfdGrey04,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 156.w,
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 14.w),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? color.withValues(alpha: 0.14)
+              : AppColors.yfdGrey06,
+          borderRadius: BorderRadius.circular(14.r),
+          border: Border.all(
+            color: isSelected ? color : AppColors.yfdGrey04,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: color, size: 22.w),
+            12.vertSpacing,
+            Text(
+              label,
+              style: 13.w600.copyWith(color: AppColors.yfdWhite),
             ),
-          ),
-          child: Column(
-            children: [
-              Icon(
-                icon,
-                color: color,
-                size: 24,
-              ),
-              8.vertSpacing,
-              Text(
-                label,
-                style: 12.w500.copyWith(color: AppColors.yfdLightGrey08),
-              ),
-            ],
-          ),
+            4.vertSpacing,
+            Text(
+              isSelected
+                  ? context.l10n.feedbackFormTypeSelected
+                  : context.l10n.feedbackFormTypeTapToUse,
+              style: 11.w400.copyWith(color: AppColors.yfdDarkGrey03),
+            ),
+          ],
         ),
       ),
     );

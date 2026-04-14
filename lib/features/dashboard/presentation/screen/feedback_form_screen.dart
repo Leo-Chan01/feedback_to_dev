@@ -1,8 +1,16 @@
-import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
+import 'dart:async';
+
+import 'package:feedback_to_vfd/core/utils/custom_log_file.dart';
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
+import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/feedback_form_media_panel.dart';
+import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/feedback_form_select_field.dart';
+import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/feedback_form_text_input.dart';
+import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/feedback_type_selector.dart';
 import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_provider.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
+import 'package:feedback_to_vfd/shared/widgets/global_snackbar.dart';
 import 'package:provider/provider.dart';
 
 class FeedbackFormScreen extends StatefulWidget {
@@ -20,6 +28,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
   final TextEditingController _descriptionController = TextEditingController();
   String? selectedProjectId;
   String selectedPriority = 'medium';
+  String selectedFeedbackType = 'text';
 
   @override
   void initState() {
@@ -27,7 +36,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final projectsProvider = context.read<ProjectsProvider>();
       if (projectsProvider.projects.isEmpty) {
-        projectsProvider.loadProjects();
+        unawaited(projectsProvider.loadProjects());
       }
     });
   }
@@ -49,13 +58,11 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
             (projects.isNotEmpty ? projects.first.id : null);
 
         return Scaffold(
-          backgroundColor: AppColors.yfdBackgrundColor,
           appBar: AppBar(
             title: Text(
-              'Report an issue',
+              context.l10n.feedbackFormTitle,
               style: 18.w600.copyWith(color: AppColors.yfdWhite),
             ),
-            backgroundColor: AppColors.yfdBackgrundColor,
             elevation: 0,
             centerTitle: false,
           ),
@@ -65,20 +72,37 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Project',
-                    style: 14.w500.copyWith(color: AppColors.yfdDarkGrey03),
+                  FeedbackTypeSelector(
+                    selectedType: selectedFeedbackType,
+                    onTypeSelected: (value) {
+                      setState(() {
+                        selectedFeedbackType = value;
+                      });
+                    },
                   ),
-                  8.vertSpacing,
+                  24.vertSpacing,
+                  if (selectedFeedbackType != 'text') ...[
+                    FeedbackFormMediaPanel(
+                      selectedType: selectedFeedbackType,
+                      onClear: () {
+                        setState(() {
+                          selectedFeedbackType = 'text';
+                        });
+                      },
+                    ),
+                    24.vertSpacing,
+                  ],
                   if (projectsProvider.isLoading && projects.isEmpty)
                     const CircularProgressIndicator.adaptive()
                   else if (projects.isEmpty)
                     Text(
-                      'No projects are assigned to your account yet.',
+                      context.l10n.feedbackFormNoProjects,
                       style: 14.w400.copyWith(color: AppColors.yfdDarkGrey03),
                     )
                   else
-                    _buildDropdown<String>(
+                    FeedbackFormSelectField<String>(
+                      label: context.l10n.feedbackFormProjectLabel,
+                      icon: Icons.folder_open_outlined,
                       value: effectiveProjectId,
                       items: projects
                           .map(
@@ -100,28 +124,31 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                       },
                     ),
                   24.vertSpacing,
-                  Text(
-                    'Issue title',
-                    style: 14.w500.copyWith(color: AppColors.yfdDarkGrey03),
-                  ),
-                  8.vertSpacing,
-                  _buildTextField(
+                  FeedbackFormTextInput(
+                    label: context.l10n.feedbackFormIssueTitleLabel,
+                    icon: Icons.subject_outlined,
                     controller: _titleController,
-                    hintText: 'Example: Login button is unresponsive',
+                    hintText: context.l10n.feedbackFormIssueTitleHint,
                     maxLines: 1,
                   ),
                   24.vertSpacing,
-                  Text(
-                    'Priority',
-                    style: 14.w500.copyWith(color: AppColors.yfdDarkGrey03),
-                  ),
-                  8.vertSpacing,
-                  _buildDropdown<String>(
+                  FeedbackFormSelectField<String>(
+                    label: context.l10n.feedbackFormPriorityLabel,
+                    icon: Icons.flag_outlined,
                     value: selectedPriority,
-                    items: const [
-                      DropdownMenuItem(value: 'low', child: Text('Low')),
-                      DropdownMenuItem(value: 'medium', child: Text('Medium')),
-                      DropdownMenuItem(value: 'high', child: Text('High')),
+                    items: [
+                      DropdownMenuItem(
+                        value: 'low',
+                        child: Text(context.l10n.feedbackFormPriorityLow),
+                      ),
+                      DropdownMenuItem(
+                        value: 'medium',
+                        child: Text(context.l10n.feedbackFormPriorityMedium),
+                      ),
+                      DropdownMenuItem(
+                        value: 'high',
+                        child: Text(context.l10n.feedbackFormPriorityHigh),
+                      ),
                     ],
                     onChanged: (value) {
                       if (value == null) {
@@ -133,15 +160,11 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                     },
                   ),
                   24.vertSpacing,
-                  Text(
-                    'Description',
-                    style: 14.w500.copyWith(color: AppColors.yfdDarkGrey03),
-                  ),
-                  8.vertSpacing,
-                  _buildTextField(
+                  FeedbackFormTextInput(
+                    label: context.l10n.feedbackFormDescriptionLabel,
+                    icon: Icons.notes_outlined,
                     controller: _descriptionController,
-                    hintText:
-                        'Describe what happened, what you expected, and how to reproduce it.',
+                    hintText: context.l10n.feedbackFormDescriptionHint,
                     maxLines: 6,
                   ),
                   40.vertSpacing,
@@ -152,11 +175,14 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                           feedbackProvider.isSubmitting ||
                               effectiveProjectId == null
                           ? null
-                          : () => _submitFeedback(
-                              context,
-                              feedbackProvider,
-                              effectiveProjectId,
-                            ),
+                          : () {
+                              unawaited(
+                                _submitFeedback(
+                                  feedbackProvider,
+                                  effectiveProjectId,
+                                ),
+                              );
+                            },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.yfdPrimary,
                         shape: RoundedRectangleBorder(
@@ -175,7 +201,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                               ),
                             )
                           : Text(
-                              'Submit Feedback',
+                              context.l10n.feedbackFormSubmit,
                               style: 16.bold.copyWith(
                                 color: AppColors.yfdWhite,
                               ),
@@ -192,87 +218,39 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
     );
   }
 
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String hintText,
-    required int maxLines,
-  }) {
-    return TextField(
-      controller: controller,
-      maxLines: maxLines,
-      style: 14.w400.copyWith(color: AppColors.yfdWhite),
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: 14.w400.copyWith(color: AppColors.yfdLightGrey10),
-        filled: true,
-        fillColor: AppColors.yfdGrey06,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.r),
-          borderSide: BorderSide(color: AppColors.yfdGrey04),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.r),
-          borderSide: BorderSide(color: AppColors.yfdGrey04),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12.r),
-          borderSide: BorderSide(color: AppColors.yfdPrimary),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDropdown<T>({
-    required T? value,
-    required List<DropdownMenuItem<T>> items,
-    required ValueChanged<T?> onChanged,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      decoration: BoxDecoration(
-        color: AppColors.yfdGrey06,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: AppColors.yfdGrey04),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<T>(
-          value: value,
-          dropdownColor: AppColors.yfdGrey06,
-          icon: Icon(
-            Icons.keyboard_arrow_down,
-            color: AppColors.yfdDarkGrey03,
-          ),
-          isExpanded: true,
-          items: items,
-          onChanged: onChanged,
-        ),
-      ),
-    );
-  }
-
   Future<void> _submitFeedback(
-    BuildContext context,
     FeedbackProvider feedbackProvider,
     String projectId,
   ) async {
     if (_titleController.text.trim().isEmpty ||
         _descriptionController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please complete the title and description.'),
-        ),
-      );
+      GlobalSnackBar.showError(context.l10n.feedbackFormValidationMessage);
       return;
     }
 
-    await feedbackProvider.createFeedback(
+    final wasSubmitted = await feedbackProvider.createFeedback(
       projectId: projectId,
       title: _titleController.text.trim(),
       description: _descriptionController.text.trim(),
+      type: selectedFeedbackType,
       priority: selectedPriority,
     );
 
     if (!mounted) {
+      return;
+    }
+
+    if (!wasSubmitted) {
+      kLogs(
+        'Feedback form submission failed for projectId=$projectId '
+        'with user-facing message=${feedbackProvider.submissionErrorMessage}',
+        name: 'FeedbackFormScreen._submitFeedback',
+        level: 1000,
+      );
+      GlobalSnackBar.showError(
+        feedbackProvider.submissionErrorMessage ??
+            context.l10n.feedbackFormSubmissionError,
+      );
       return;
     }
 

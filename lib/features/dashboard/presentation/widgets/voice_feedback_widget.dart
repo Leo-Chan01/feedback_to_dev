@@ -1,9 +1,11 @@
-import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
 
 class VoiceFeedbackWidget extends StatelessWidget {
-  const VoiceFeedbackWidget({super.key});
+  const VoiceFeedbackWidget({required this.onClear, super.key});
+
+  final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +13,7 @@ class VoiceFeedbackWidget extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.yfdGrey06,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
           color: AppColors.yfdGrey04,
         ),
@@ -22,11 +24,11 @@ class VoiceFeedbackWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Voice Feedback',
+                context.l10n.feedbackFormVoiceTitle,
                 style: 14.w600.copyWith(color: AppColors.yfdWhite),
               ),
               IconButton(
-                onPressed: () {},
+                onPressed: onClear,
                 icon: Icon(
                   Icons.close,
                   color: AppColors.yfdDarkGrey03,
@@ -44,7 +46,10 @@ class VoiceFeedbackWidget extends StatelessWidget {
                 padding: EdgeInsets.all(16.w),
                 decoration: BoxDecoration(
                   color: AppColors.yfdRedPure.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(40.r),
+                  border: Border.all(
+                    color: AppColors.yfdRedPure.withValues(alpha: 0.22),
+                  ),
                 ),
                 child: Icon(Icons.mic, color: AppColors.yfdRedPure, size: 32.w),
               ),
@@ -52,8 +57,15 @@ class VoiceFeedbackWidget extends StatelessWidget {
           ),
           12.vertSpacing,
           Text(
-            'Tap to record',
+            context.l10n.feedbackFormVoiceHint,
             style: 12.w400.copyWith(color: AppColors.yfdDarkGrey03),
+            textAlign: TextAlign.center,
+          ),
+          8.vertSpacing,
+          Text(
+            context.l10n.feedbackFormMediaComingSoon,
+            style: 12.w400.copyWith(color: AppColors.yfdDarkGrey03),
+            textAlign: TextAlign.center,
           ),
         ],
       ),

@@ -1,21 +1,26 @@
-import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
 
 class MediaUploadWidget extends StatelessWidget {
   const MediaUploadWidget({
-    required this.type, super.key,
+    required this.type,
+    required this.onClear,
+    super.key,
   });
 
   final String type;
+  final VoidCallback onClear;
 
   @override
   Widget build(BuildContext context) {
+    final isVideo = type == 'video';
+
     return Container(
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
         color: AppColors.yfdGrey06,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
           color: AppColors.yfdGrey04,
         ),
@@ -26,11 +31,13 @@ class MediaUploadWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                type == 'video' ? 'Upload Video' : 'Add Screenshots',
+                isVideo
+                    ? context.l10n.feedbackFormMediaVideoTitle
+                    : context.l10n.feedbackFormMediaGalleryTitle,
                 style: 14.w600.copyWith(color: AppColors.yfdWhite),
               ),
               IconButton(
-                onPressed: () {},
+                onPressed: onClear,
                 icon: Icon(
                   Icons.close,
                   color: AppColors.yfdDarkGrey03,
@@ -54,7 +61,7 @@ class MediaUploadWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  type == 'video'
+                  isVideo
                       ? Icons.movie_outlined
                       : Icons.add_photo_alternate_outlined,
                   color: AppColors.yfdPrimary,
@@ -62,35 +69,25 @@ class MediaUploadWidget extends StatelessWidget {
                 ),
                 12.vertSpacing,
                 Text(
-                  'Tap to browse files',
+                  context.l10n.feedbackFormMediaTapHint,
                   style: 12.w500.copyWith(color: AppColors.yfdLightGrey08),
                 ),
                 4.vertSpacing,
                 Text(
-                  type == 'video' ? 'Max size: 50MB' : 'PNG, JPG up to 10MB',
+                  isVideo
+                      ? context.l10n.feedbackFormMediaVideoMeta
+                      : context.l10n.feedbackFormMediaGalleryMeta,
                   style: 10.w400.copyWith(color: AppColors.yfdDarkGrey03),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
           ),
-          24.vertSpacing,
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.yfdPrimary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.r),
-                ),
-                padding: EdgeInsets.symmetric(vertical: 16.h),
-                elevation: 0,
-              ),
-              child: Text(
-                'Upload',
-                style: 14.bold.copyWith(color: AppColors.yfdWhite),
-              ),
-            ),
+          16.vertSpacing,
+          Text(
+            context.l10n.feedbackFormMediaComingSoon,
+            style: 12.w400.copyWith(color: AppColors.yfdDarkGrey03),
+            textAlign: TextAlign.center,
           ),
         ],
       ),

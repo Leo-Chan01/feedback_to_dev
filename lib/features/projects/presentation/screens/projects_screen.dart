@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/widgets/add_project_dialog.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/widgets/project_card.dart';
+import 'package:feedback_to_vfd/features/projects/presentation/widgets/projects_empty_state.dart';
+import 'package:feedback_to_vfd/features/projects/presentation/widgets/projects_header_card.dart';
 import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 class ProjectsScreen extends StatefulWidget {
@@ -20,7 +25,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<ProjectsProvider>().loadProjects();
+      unawaited(context.read<ProjectsProvider>().loadProjects());
     });
   }
 
@@ -29,6 +34,9 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
     final isAdmin = context.read<AuthProvider>().currentUser?.role == 'admin';
 
     return Scaffold(
+      appBar: AppBar(
+        title: Text(context.l10n.projectsTitle),
+      ),
       body: SafeArea(
         child: Consumer<ProjectsProvider>(
           builder: (context, projectsProvider, _) {
@@ -38,44 +46,41 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             }
 
             if (projectsProvider.projects.isEmpty) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.folder_open, size: 64, color: Colors.grey),
-                    16.vertSpacing,
-                    const Text('No projects found'),
-                  ],
-                ),
+              return ProjectsEmptyState(
+                isAdmin: isAdmin,
+                onCreateProject: () {
+                  unawaited(_showAddProjectDialog(context));
+                },
               );
             }
 
             return RefreshIndicator.adaptive(
               onRefresh: () => projectsProvider.loadProjects(),
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: projectsProvider.projects.length,
-                itemBuilder: (context, index) {
-                  final project = projectsProvider.projects[index];
-                  return ProjectCard(project: project);
-                },
+              child: ListView(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
+                children: [
+                  ProjectsHeaderCard(
+                    projectCount: projectsProvider.projects.length,
+                    isAdmin: isAdmin,
+                    onCreateProject: () {
+                      unawaited(_showAddProjectDialog(context));
+                    },
+                  ),
+                  20.vertSpacing,
+                  ...projectsProvider.projects.map(
+                    (project) => ProjectCard(project: project),
+                  ),
+                ],
               ),
             );
           },
         ),
       ),
-      floatingActionButton: isAdmin
-          ? FloatingActionButton.extended(
-              onPressed: () => _showAddProjectDialog(context),
-              label: const Text('Add Project'),
-              icon: const Icon(Icons.add),
-            )
-          : null,
     );
   }
 
-  void _showAddProjectDialog(BuildContext context) {
-    showDialog<void>(
+  Future<void> _showAddProjectDialog(BuildContext context) {
+    return showDialog<void>(
       context: context,
       builder: (context) => const AddProjectDialog(),
     );

@@ -3,5 +3,337 @@
     "counterAppBarTitle": "Counter",
     "@counterAppBarTitle": {
         "description": "Text shown in the AppBar of the Counter Page"
+    },
+    "projectsTitle": "Projects",
+    "@projectsTitle": {
+        "description": "Title of the projects page"
+    },
+    "projectsCountLabel": "{count, plural, =0 {No projects yet} =1 {1 project in view} other {{count} projects in view}}",
+    "@projectsCountLabel": {
+        "description": "Summary label for project count",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectsAdminSubtitle": "Track active delivery work, review assigned projects, and create new spaces for incoming client feedback.",
+    "@projectsAdminSubtitle": {
+        "description": "Subtitle shown in the projects header for admins"
+    },
+    "projectsClientSubtitle": "Review the products you have access to and open each project to follow updates and submitted work.",
+    "@projectsClientSubtitle": {
+        "description": "Subtitle shown in the projects header for clients"
+    },
+    "projectsCreateButton": "Create Project",
+    "@projectsCreateButton": {
+        "description": "Call to action to create a project"
+    },
+    "projectsEmptyTitle": "Nothing here yet",
+    "@projectsEmptyTitle": {
+        "description": "Title shown when there are no projects"
+    },
+    "projectsEmptyAdminDescription": "Start by creating your first project space so clients can be assigned and feedback can be tracked properly.",
+    "@projectsEmptyAdminDescription": {
+        "description": "Empty-state description for admins on the projects page"
+    },
+    "projectsEmptyClientDescription": "You have not been assigned to a project yet. Once one is shared with you, it will appear here.",
+    "@projectsEmptyClientDescription": {
+        "description": "Empty-state description for clients on the projects page"
+    },
+    "projectsStatusActive": "Active",
+    "@projectsStatusActive": {
+        "description": "Label for an active project"
+    },
+    "projectsStatusArchived": "Archived",
+    "@projectsStatusArchived": {
+        "description": "Label for an archived project"
+    },
+    "projectsDescriptionFallback": "No project description has been added yet.",
+    "@projectsDescriptionFallback": {
+        "description": "Fallback description shown when a project has no description"
+    },
+    "projectsCreatedLabel": "Created {date}",
+    "@projectsCreatedLabel": {
+        "description": "Label showing when a project was created",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "projectsCreatedUnknown": "Creation date unavailable",
+    "@projectsCreatedUnknown": {
+        "description": "Fallback when a project creation date is not available"
+    },
+    "projectDetailOverviewTitle": "Project Overview",
+    "@projectDetailOverviewTitle": {
+        "description": "Intro label on the project detail page"
+    },
+    "projectDetailNoDescription": "No description has been added for this project yet.",
+    "@projectDetailNoDescription": {
+        "description": "Fallback project description on the detail page"
+    },
+    "projectDetailStatusLabel": "Status",
+    "@projectDetailStatusLabel": {
+        "description": "Status label on the project detail page"
+    },
+    "projectDetailCreatedLabel": "Created",
+    "@projectDetailCreatedLabel": {
+        "description": "Created label on the project detail page"
+    },
+    "projectDetailMembersTitle": "{count, plural, =0 {Team Members} =1 {1 Team Member} other {{count} Team Members}}",
+    "@projectDetailMembersTitle": {
+        "description": "Title for the member section on the project detail page",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectDetailMembersSubtitle": "Everyone assigned to this project appears here so you can keep access and visibility organized.",
+    "@projectDetailMembersSubtitle": {
+        "description": "Subtitle for the members section on the project detail page"
+    },
+    "projectDetailAssignAction": "Assign Member",
+    "@projectDetailAssignAction": {
+        "description": "Button label for assigning a member to a project"
+    },
+    "projectDetailEmptyMembersTitle": "No team members yet",
+    "@projectDetailEmptyMembersTitle": {
+        "description": "Empty-state title for project members"
+    },
+    "projectDetailEmptyMembersAdminDescription": "Invite the first client or teammate into this project to start collaborating and collecting feedback.",
+    "@projectDetailEmptyMembersAdminDescription": {
+        "description": "Empty-state description for admins on the member list"
+    },
+    "projectDetailEmptyMembersClientDescription": "Members will appear here once the project owner shares this workspace with others.",
+    "@projectDetailEmptyMembersClientDescription": {
+        "description": "Empty-state description for clients on the member list"
+    },
+    "assignDialogTitle": "Assign a Member",
+    "@assignDialogTitle": {
+        "description": "Title of the assign member dialog"
+    },
+    "assignDialogSubtitle": "Choose the client you want to bring into this project and define the level of access they should have.",
+    "@assignDialogSubtitle": {
+        "description": "Subtitle of the assign member dialog"
+    },
+    "assignDialogClientLabel": "Client",
+    "@assignDialogClientLabel": {
+        "description": "Label for the client field in the assign member dialog"
+    },
+    "assignDialogRoleLabel": "Role",
+    "@assignDialogRoleLabel": {
+        "description": "Label for the role field in the assign member dialog"
+    },
+    "assignDialogCancel": "Cancel",
+    "@assignDialogCancel": {
+        "description": "Cancel button label in the assign member dialog"
+    },
+    "assignDialogAssign": "Assign",
+    "@assignDialogAssign": {
+        "description": "Assign button label in the assign member dialog"
+    },
+    "assignDialogUnknownUser": "Unknown user",
+    "@assignDialogUnknownUser": {
+        "description": "Fallback label when a user name is not available"
+    },
+    "assignDialogRoleClient": "Client",
+    "@assignDialogRoleClient": {
+        "description": "Display label for the client role in the assign member dialog"
+    },
+    "assignDialogRoleManager": "Manager",
+    "@assignDialogRoleManager": {
+        "description": "Display label for the manager role in the assign member dialog"
+    },
+    "assignDialogRoleViewer": "Viewer",
+    "@assignDialogRoleViewer": {
+        "description": "Display label for the viewer role in the assign member dialog"
+    },
+    "profileTitle": "Profile",
+    "@profileTitle": {
+        "description": "Title of the profile page"
+    },
+    "profileSubtitle": "Your account details stay here so you can quickly confirm access, role, and client identity before sending feedback.",
+    "@profileSubtitle": {
+        "description": "Subtitle on the profile page"
+    },
+    "profileDetailsTitle": "Account Details",
+    "@profileDetailsTitle": {
+        "description": "Section title for profile detail rows"
+    },
+    "profileRoleLabel": "Role",
+    "@profileRoleLabel": {
+        "description": "Label for the profile role field"
+    },
+    "profileAccessIdLabel": "Access ID",
+    "@profileAccessIdLabel": {
+        "description": "Label for the profile access ID field"
+    },
+    "profileStatusLabel": "Status",
+    "@profileStatusLabel": {
+        "description": "Label for the profile status field"
+    },
+    "profileStatusActive": "Active",
+    "@profileStatusActive": {
+        "description": "Label for active user status"
+    },
+    "profileStatusInactive": "Inactive",
+    "@profileStatusInactive": {
+        "description": "Label for inactive user status"
+    },
+    "profileRoleAdmin": "Administrator",
+    "@profileRoleAdmin": {
+        "description": "Display label for admin role"
+    },
+    "profileRoleClient": "Client",
+    "@profileRoleClient": {
+        "description": "Display label for client role"
+    },
+    "profileLogout": "Log Out",
+    "@profileLogout": {
+        "description": "Text for the logout button"
+    },
+    "profileNotLoggedIn": "No account is currently loaded.",
+    "@profileNotLoggedIn": {
+        "description": "Message shown when the user is not logged in on the profile page"
+    },
+    "profileAnonymousName": "Unknown User",
+    "@profileAnonymousName": {
+        "description": "Fallback display name on the profile page"
+    },
+    "profileAnonymousEmail": "No email available",
+    "@profileAnonymousEmail": {
+        "description": "Fallback email on the profile page"
+    },
+    "profileUnavailableValue": "Unavailable",
+    "@profileUnavailableValue": {
+        "description": "Fallback value for unavailable profile details"
+    },
+    "profileAccessIdCopied" : "Copied Access Id",
+    "feedbackFormValidationMessage": "Please complete the title and description before submitting feedback.",
+    "@feedbackFormValidationMessage": {
+        "description": "Validation message shown when the feedback form is incomplete"
+    },
+    "feedbackFormSubmissionError": "We could not submit your feedback right now. Please try again shortly.",
+    "@feedbackFormSubmissionError": {
+        "description": "Fallback error shown when feedback submission fails"
+    },
+    "feedbackSubmissionSuccess": "Feedback submitted successfully.",
+    "@feedbackSubmissionSuccess": {
+        "description": "Success message shown after feedback is submitted"
+    },
+    "feedbackFormTitle": "Report an issue",
+    "@feedbackFormTitle": {
+        "description": "App bar title on the feedback form"
+    },
+    "feedbackFormTypeTitle": "Choose feedback type",
+    "@feedbackFormTypeTitle": {
+        "description": "Section title for the feedback type selector"
+    },
+    "feedbackFormTypeHelper": "Pick the format that best matches what you want to report.",
+    "@feedbackFormTypeHelper": {
+        "description": "Helper text under the feedback type selector"
+    },
+    "feedbackFormTypeVoice": "Voice",
+    "@feedbackFormTypeVoice": {
+        "description": "Voice option in the feedback type selector"
+    },
+    "feedbackFormTypeVideo": "Video",
+    "@feedbackFormTypeVideo": {
+        "description": "Video option in the feedback type selector"
+    },
+    "feedbackFormTypeGallery": "Gallery",
+    "@feedbackFormTypeGallery": {
+        "description": "Gallery option in the feedback type selector"
+    },
+    "feedbackFormTypeText": "Text",
+    "@feedbackFormTypeText": {
+        "description": "Text option in the feedback type selector"
+    },
+    "feedbackFormTypeSelected": "Selected",
+    "@feedbackFormTypeSelected": {
+        "description": "Small status text for the selected feedback type"
+    },
+    "feedbackFormTypeTapToUse": "Tap to use",
+    "@feedbackFormTypeTapToUse": {
+        "description": "Small status text for an unselected feedback type"
+    },
+    "feedbackFormProjectLabel": "Project",
+    "@feedbackFormProjectLabel": {
+        "description": "Project field label on the feedback form"
+    },
+    "feedbackFormNoProjects": "No projects are assigned to your account yet.",
+    "@feedbackFormNoProjects": {
+        "description": "Message shown when the user has no projects on the feedback form"
+    },
+    "feedbackFormIssueTitleLabel": "Issue title",
+    "@feedbackFormIssueTitleLabel": {
+        "description": "Issue title field label on the feedback form"
+    },
+    "feedbackFormIssueTitleHint": "Example: Login button is unresponsive",
+    "@feedbackFormIssueTitleHint": {
+        "description": "Hint text for the issue title field"
+    },
+    "feedbackFormPriorityLabel": "Priority",
+    "@feedbackFormPriorityLabel": {
+        "description": "Priority field label on the feedback form"
+    },
+    "feedbackFormPriorityLow": "Low",
+    "@feedbackFormPriorityLow": {
+        "description": "Low priority option on the feedback form"
+    },
+    "feedbackFormPriorityMedium": "Medium",
+    "@feedbackFormPriorityMedium": {
+        "description": "Medium priority option on the feedback form"
+    },
+    "feedbackFormPriorityHigh": "High",
+    "@feedbackFormPriorityHigh": {
+        "description": "High priority option on the feedback form"
+    },
+    "feedbackFormDescriptionLabel": "Description",
+    "@feedbackFormDescriptionLabel": {
+        "description": "Description field label on the feedback form"
+    },
+    "feedbackFormDescriptionHint": "Describe what happened, what you expected, and how to reproduce it.",
+    "@feedbackFormDescriptionHint": {
+        "description": "Hint text for the feedback description field"
+    },
+    "feedbackFormSubmit": "Submit Feedback",
+    "@feedbackFormSubmit": {
+        "description": "Primary action label on the feedback form"
+    },
+    "feedbackFormVoiceTitle": "Voice feedback",
+    "@feedbackFormVoiceTitle": {
+        "description": "Title for the voice feedback panel"
+    },
+    "feedbackFormVoiceHint": "Voice recording mode selected",
+    "@feedbackFormVoiceHint": {
+        "description": "Hint text shown on the voice feedback panel"
+    },
+    "feedbackFormMediaVideoTitle": "Video feedback",
+    "@feedbackFormMediaVideoTitle": {
+        "description": "Title for the video feedback panel"
+    },
+    "feedbackFormMediaGalleryTitle": "Image feedback",
+    "@feedbackFormMediaGalleryTitle": {
+        "description": "Title for the gallery feedback panel"
+    },
+    "feedbackFormMediaTapHint": "Attachment mode selected",
+    "@feedbackFormMediaTapHint": {
+        "description": "Hint text shown in the media panel"
+    },
+    "feedbackFormMediaVideoMeta": "Video capture is being restored. Add the issue details below for now.",
+    "@feedbackFormMediaVideoMeta": {
+        "description": "Helper text shown in the video feedback panel"
+    },
+    "feedbackFormMediaGalleryMeta": "Image upload is being restored. Add the issue details below for now.",
+    "@feedbackFormMediaGalleryMeta": {
+        "description": "Helper text shown in the gallery feedback panel"
+    },
+    "feedbackFormMediaComingSoon": "This feedback type is selected again, and the direct capture flow will be wired next. Please describe the issue below so it can still be tracked.",
+    "@feedbackFormMediaComingSoon": {
+        "description": "Helper text shown in media panels while direct upload or recording is not wired yet"
     }
 }

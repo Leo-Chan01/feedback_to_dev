@@ -3,5 +3,337 @@
     "counterAppBarTitle": "Contador",
     "@counterAppBarTitle": {
         "description": "Texto mostrado en la AppBar de la página del contador"
+    },
+    "projectsTitle": "Proyectos",
+    "@projectsTitle": {
+        "description": "Título de la página de proyectos"
+    },
+    "projectsCountLabel": "{count, plural, =0 {Aún no hay proyectos} =1 {1 proyecto en vista} other {{count} proyectos en vista}}",
+    "@projectsCountLabel": {
+        "description": "Resumen de la cantidad de proyectos",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectsAdminSubtitle": "Sigue el trabajo activo, revisa los proyectos asignados y crea nuevos espacios para el feedback de clientes.",
+    "@projectsAdminSubtitle": {
+        "description": "Subtítulo para administradores en la página de proyectos"
+    },
+    "projectsClientSubtitle": "Revisa los productos a los que tienes acceso y abre cada proyecto para seguir actualizaciones y entregas.",
+    "@projectsClientSubtitle": {
+        "description": "Subtítulo para clientes en la página de proyectos"
+    },
+    "projectsCreateButton": "Crear proyecto",
+    "@projectsCreateButton": {
+        "description": "Llamado a la acción para crear un proyecto"
+    },
+    "projectsEmptyTitle": "Todavía no hay nada aquí",
+    "@projectsEmptyTitle": {
+        "description": "Título cuando no hay proyectos"
+    },
+    "projectsEmptyAdminDescription": "Comienza creando tu primer espacio de proyecto para asignar clientes y rastrear feedback correctamente.",
+    "@projectsEmptyAdminDescription": {
+        "description": "Descripción vacía para administradores"
+    },
+    "projectsEmptyClientDescription": "Todavía no has sido asignado a ningún proyecto. Cuando se comparta uno contigo, aparecerá aquí.",
+    "@projectsEmptyClientDescription": {
+        "description": "Descripción vacía para clientes"
+    },
+    "projectsStatusActive": "Activo",
+    "@projectsStatusActive": {
+        "description": "Etiqueta para un proyecto activo"
+    },
+    "projectsStatusArchived": "Archivado",
+    "@projectsStatusArchived": {
+        "description": "Etiqueta para un proyecto archivado"
+    },
+    "projectsDescriptionFallback": "Todavía no se ha agregado una descripción del proyecto.",
+    "@projectsDescriptionFallback": {
+        "description": "Texto alternativo cuando falta la descripción del proyecto"
+    },
+    "projectsCreatedLabel": "Creado {date}",
+    "@projectsCreatedLabel": {
+        "description": "Etiqueta que muestra cuándo se creó un proyecto",
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "projectsCreatedUnknown": "Fecha de creación no disponible",
+    "@projectsCreatedUnknown": {
+        "description": "Texto alternativo cuando falta la fecha de creación"
+    },
+    "projectDetailOverviewTitle": "Resumen del proyecto",
+    "@projectDetailOverviewTitle": {
+        "description": "Etiqueta introductoria en la página de detalle del proyecto"
+    },
+    "projectDetailNoDescription": "Todavía no se ha agregado una descripción para este proyecto.",
+    "@projectDetailNoDescription": {
+        "description": "Descripción alternativa en la página de detalle del proyecto"
+    },
+    "projectDetailStatusLabel": "Estado",
+    "@projectDetailStatusLabel": {
+        "description": "Etiqueta de estado en la página de detalle del proyecto"
+    },
+    "projectDetailCreatedLabel": "Creado",
+    "@projectDetailCreatedLabel": {
+        "description": "Etiqueta de creación en la página de detalle del proyecto"
+    },
+    "projectDetailMembersTitle": "{count, plural, =0 {Miembros del equipo} =1 {1 miembro del equipo} other {{count} miembros del equipo}}",
+    "@projectDetailMembersTitle": {
+        "description": "Título de la sección de miembros en la página de detalle",
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectDetailMembersSubtitle": "Todas las personas asignadas a este proyecto aparecen aquí para mantener el acceso y la visibilidad organizados.",
+    "@projectDetailMembersSubtitle": {
+        "description": "Subtítulo de la sección de miembros en la página de detalle"
+    },
+    "projectDetailAssignAction": "Asignar miembro",
+    "@projectDetailAssignAction": {
+        "description": "Botón para asignar un miembro a un proyecto"
+    },
+    "projectDetailEmptyMembersTitle": "Todavía no hay miembros",
+    "@projectDetailEmptyMembersTitle": {
+        "description": "Título del estado vacío para miembros del proyecto"
+    },
+    "projectDetailEmptyMembersAdminDescription": "Invita al primer cliente o compañero a este proyecto para empezar a colaborar y recoger feedback.",
+    "@projectDetailEmptyMembersAdminDescription": {
+        "description": "Descripción vacía para administradores en la lista de miembros"
+    },
+    "projectDetailEmptyMembersClientDescription": "Los miembros aparecerán aquí cuando el propietario del proyecto comparta este espacio con otras personas.",
+    "@projectDetailEmptyMembersClientDescription": {
+        "description": "Descripción vacía para clientes en la lista de miembros"
+    },
+    "assignDialogTitle": "Asignar un miembro",
+    "@assignDialogTitle": {
+        "description": "Título del diálogo para asignar miembros"
+    },
+    "assignDialogSubtitle": "Elige el cliente que quieres añadir a este proyecto y define el nivel de acceso que debe tener.",
+    "@assignDialogSubtitle": {
+        "description": "Subtítulo del diálogo para asignar miembros"
+    },
+    "assignDialogClientLabel": "Cliente",
+    "@assignDialogClientLabel": {
+        "description": "Etiqueta del campo de cliente en el diálogo"
+    },
+    "assignDialogRoleLabel": "Rol",
+    "@assignDialogRoleLabel": {
+        "description": "Etiqueta del campo de rol en el diálogo"
+    },
+    "assignDialogCancel": "Cancelar",
+    "@assignDialogCancel": {
+        "description": "Etiqueta del botón cancelar en el diálogo"
+    },
+    "assignDialogAssign": "Asignar",
+    "@assignDialogAssign": {
+        "description": "Etiqueta del botón asignar en el diálogo"
+    },
+    "assignDialogUnknownUser": "Usuario desconocido",
+    "@assignDialogUnknownUser": {
+        "description": "Texto alternativo cuando falta el nombre del usuario"
+    },
+    "assignDialogRoleClient": "Cliente",
+    "@assignDialogRoleClient": {
+        "description": "Etiqueta visible para el rol cliente en el diálogo"
+    },
+    "assignDialogRoleManager": "Gestor",
+    "@assignDialogRoleManager": {
+        "description": "Etiqueta visible para el rol gestor en el diálogo"
+    },
+    "assignDialogRoleViewer": "Lector",
+    "@assignDialogRoleViewer": {
+        "description": "Etiqueta visible para el rol lector en el diálogo"
+    },
+    "profileTitle": "Perfil",
+    "@profileTitle": {
+        "description": "Título de la página de perfil"
+    },
+    "profileSubtitle": "Aquí se mantienen los detalles de tu cuenta para confirmar rápidamente tu acceso, rol e identidad antes de enviar feedback.",
+    "@profileSubtitle": {
+        "description": "Subtítulo de la página de perfil"
+    },
+    "profileDetailsTitle": "Detalles de la cuenta",
+    "@profileDetailsTitle": {
+        "description": "Título de la sección de detalles del perfil"
+    },
+    "profileRoleLabel": "Rol",
+    "@profileRoleLabel": {
+        "description": "Etiqueta para el campo de rol"
+    },
+    "profileAccessIdLabel": "ID de acceso",
+    "@profileAccessIdLabel": {
+        "description": "Etiqueta para el campo de ID de acceso"
+    },
+    "profileStatusLabel": "Estado",
+    "@profileStatusLabel": {
+        "description": "Etiqueta para el campo de estado"
+    },
+    "profileStatusActive": "Activo",
+    "@profileStatusActive": {
+        "description": "Etiqueta para estado activo"
+    },
+    "profileStatusInactive": "Inactivo",
+    "@profileStatusInactive": {
+        "description": "Etiqueta para estado inactivo"
+    },
+    "profileRoleAdmin": "Administrador",
+    "@profileRoleAdmin": {
+        "description": "Etiqueta visible para el rol de administrador"
+    },
+    "profileRoleClient": "Cliente",
+    "@profileRoleClient": {
+        "description": "Etiqueta visible para el rol de cliente"
+    },
+    "profileLogout": "Cerrar sesión",
+    "@profileLogout": {
+        "description": "Texto del botón para cerrar sesión"
+    },
+    "profileNotLoggedIn": "No hay ninguna cuenta cargada actualmente.",
+    "@profileNotLoggedIn": {
+        "description": "Mensaje mostrado cuando el usuario no ha iniciado sesión"
+    },
+    "profileAnonymousName": "Usuario desconocido",
+    "@profileAnonymousName": {
+        "description": "Nombre alternativo cuando falta el nombre del usuario"
+    },
+    "profileAnonymousEmail": "Correo no disponible",
+    "@profileAnonymousEmail": {
+        "description": "Correo alternativo cuando falta el correo del usuario"
+    },
+    "profileUnavailableValue": "No disponible",
+    "@profileUnavailableValue": {
+        "description": "Valor alternativo para detalles no disponibles"
+    },
+    "profileAccessIdCopied" : "Copier de Access Id",
+    "feedbackFormValidationMessage": "Completa el título y la descripción antes de enviar el feedback.",
+    "@feedbackFormValidationMessage": {
+        "description": "Mensaje de validación mostrado cuando el formulario de feedback está incompleto"
+    },
+    "feedbackFormSubmissionError": "No pudimos enviar tu feedback en este momento. Inténtalo de nuevo dentro de poco.",
+    "@feedbackFormSubmissionError": {
+        "description": "Mensaje de error mostrado cuando falla el envío del feedback"
+    },
+    "feedbackSubmissionSuccess": "Feedback enviado correctamente.",
+    "@feedbackSubmissionSuccess": {
+        "description": "Mensaje de éxito mostrado después de enviar feedback"
+    },
+    "feedbackFormTitle": "Reportar un problema",
+    "@feedbackFormTitle": {
+        "description": "Título de la barra superior del formulario de feedback"
+    },
+    "feedbackFormTypeTitle": "Elige el tipo de feedback",
+    "@feedbackFormTypeTitle": {
+        "description": "Título de la sección del selector de tipo de feedback"
+    },
+    "feedbackFormTypeHelper": "Elige el formato que mejor se ajuste a lo que quieres reportar.",
+    "@feedbackFormTypeHelper": {
+        "description": "Texto de ayuda bajo el selector de tipo de feedback"
+    },
+    "feedbackFormTypeVoice": "Voz",
+    "@feedbackFormTypeVoice": {
+        "description": "Opción de voz en el selector de tipo de feedback"
+    },
+    "feedbackFormTypeVideo": "Video",
+    "@feedbackFormTypeVideo": {
+        "description": "Opción de video en el selector de tipo de feedback"
+    },
+    "feedbackFormTypeGallery": "Galería",
+    "@feedbackFormTypeGallery": {
+        "description": "Opción de galería en el selector de tipo de feedback"
+    },
+    "feedbackFormTypeText": "Texto",
+    "@feedbackFormTypeText": {
+        "description": "Opción de texto en el selector de tipo de feedback"
+    },
+    "feedbackFormTypeSelected": "Seleccionado",
+    "@feedbackFormTypeSelected": {
+        "description": "Texto pequeño para el tipo de feedback seleccionado"
+    },
+    "feedbackFormTypeTapToUse": "Toca para usarlo",
+    "@feedbackFormTypeTapToUse": {
+        "description": "Texto pequeño para un tipo de feedback sin seleccionar"
+    },
+    "feedbackFormProjectLabel": "Proyecto",
+    "@feedbackFormProjectLabel": {
+        "description": "Etiqueta del campo de proyecto en el formulario"
+    },
+    "feedbackFormNoProjects": "Todavía no tienes proyectos asignados en tu cuenta.",
+    "@feedbackFormNoProjects": {
+        "description": "Mensaje mostrado cuando el usuario no tiene proyectos en el formulario"
+    },
+    "feedbackFormIssueTitleLabel": "Título del problema",
+    "@feedbackFormIssueTitleLabel": {
+        "description": "Etiqueta del campo de título del problema"
+    },
+    "feedbackFormIssueTitleHint": "Ejemplo: El botón de inicio de sesión no responde",
+    "@feedbackFormIssueTitleHint": {
+        "description": "Texto de ayuda del campo de título del problema"
+    },
+    "feedbackFormPriorityLabel": "Prioridad",
+    "@feedbackFormPriorityLabel": {
+        "description": "Etiqueta del campo de prioridad en el formulario"
+    },
+    "feedbackFormPriorityLow": "Baja",
+    "@feedbackFormPriorityLow": {
+        "description": "Opción de prioridad baja en el formulario"
+    },
+    "feedbackFormPriorityMedium": "Media",
+    "@feedbackFormPriorityMedium": {
+        "description": "Opción de prioridad media en el formulario"
+    },
+    "feedbackFormPriorityHigh": "Alta",
+    "@feedbackFormPriorityHigh": {
+        "description": "Opción de prioridad alta en el formulario"
+    },
+    "feedbackFormDescriptionLabel": "Descripción",
+    "@feedbackFormDescriptionLabel": {
+        "description": "Etiqueta del campo de descripción en el formulario"
+    },
+    "feedbackFormDescriptionHint": "Describe qué ocurrió, qué esperabas y cómo se puede reproducir.",
+    "@feedbackFormDescriptionHint": {
+        "description": "Texto de ayuda del campo de descripción del feedback"
+    },
+    "feedbackFormSubmit": "Enviar feedback",
+    "@feedbackFormSubmit": {
+        "description": "Etiqueta de la acción principal del formulario"
+    },
+    "feedbackFormVoiceTitle": "Feedback por voz",
+    "@feedbackFormVoiceTitle": {
+        "description": "Título del panel de feedback por voz"
+    },
+    "feedbackFormVoiceHint": "Modo de grabación de voz seleccionado",
+    "@feedbackFormVoiceHint": {
+        "description": "Texto de ayuda mostrado en el panel de feedback por voz"
+    },
+    "feedbackFormMediaVideoTitle": "Feedback en video",
+    "@feedbackFormMediaVideoTitle": {
+        "description": "Título del panel de feedback en video"
+    },
+    "feedbackFormMediaGalleryTitle": "Feedback con imágenes",
+    "@feedbackFormMediaGalleryTitle": {
+        "description": "Título del panel de feedback con imágenes"
+    },
+    "feedbackFormMediaTapHint": "Modo de adjunto seleccionado",
+    "@feedbackFormMediaTapHint": {
+        "description": "Texto de ayuda mostrado en el panel multimedia"
+    },
+    "feedbackFormMediaVideoMeta": "La captura de video se está restaurando. Añade abajo los detalles del problema por ahora.",
+    "@feedbackFormMediaVideoMeta": {
+        "description": "Texto de ayuda mostrado en el panel de feedback en video"
+    },
+    "feedbackFormMediaGalleryMeta": "La carga de imágenes se está restaurando. Añade abajo los detalles del problema por ahora.",
+    "@feedbackFormMediaGalleryMeta": {
+        "description": "Texto de ayuda mostrado en el panel de feedback con imágenes"
+    },
+    "feedbackFormMediaComingSoon": "Este tipo de feedback ya vuelve a estar disponible, y el flujo de captura directa se conectará a continuación. Describe abajo el problema para que pueda rastrearse desde ya.",
+    "@feedbackFormMediaComingSoon": {
+        "description": "Texto de ayuda mostrado en paneles multimedia mientras el flujo directo aún no está conectado"
     }
 }

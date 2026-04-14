@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:feedback_to_vfd/core/error/provider_error_handling_mixin.dart';
 import 'package:feedback_to_vfd/core/services/notification_service.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/create_feedback_usecase.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/get_feedback_usecase.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/update_feedback_status_usecase.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:feedback_to_vfd/shared/widgets/global_snackbar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -30,10 +33,14 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
   List<FeedbackEntity> get feedbackItems => List.unmodifiable(_feedbackItems);
 
   bool _isLoading = false;
+  @override
   bool get isLoading => _isLoading;
 
   bool _isSubmitting = false;
   bool get isSubmitting => _isSubmitting;
+
+  String? _submissionErrorMessage;
+  String? get submissionErrorMessage => _submissionErrorMessage;
 
   int get totalFeedback => _feedbackItems.length;
   int get pendingCount =>
@@ -75,7 +82,7 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
     }
   }
 
-  Future<void> createFeedback({
+  Future<bool> createFeedback({
     required String projectId,
     required String title,
     required String description,
@@ -83,6 +90,7 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
     String priority = 'medium',
   }) async {
     _isSubmitting = true;
+    _submissionErrorMessage = null;
     notifyListeners();
 
     final response = await createFeedbackUsecase.call(
@@ -95,19 +103,30 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
       ),
     );
 
+    var wasSuccessful = false;
+
     response.fold(
-      (error) => GlobalSnackBar.showError(error.message),
+      (error) {
+        _submissionErrorMessage = error.message;
+      },
       (feedback) {
         if (_selectedProjectId == null ||
             _selectedProjectId == feedback.projectId) {
           _feedbackItems.insert(0, feedback);
         }
-        GlobalSnackBar.showSuccess('Feedback submitted successfully');
+        GlobalSnackBar.showSuccess(
+          _localizedMessage(
+            fallback: 'Feedback submitted successfully.',
+            selector: (l10n) => l10n.feedbackSubmissionSuccess,
+          ),
+        );
+        wasSuccessful = true;
       },
     );
 
     _isSubmitting = false;
     notifyListeners();
+    return wasSuccessful;
   }
 
   Future<void> updateStatus(String feedbackId, String status) async {
@@ -131,7 +150,7 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
   }
 
   void setSelectedProject(String? projectId) {
-    loadFeedback(projectId: projectId == 'all' ? null : projectId);
+    unawaited(loadFeedback(projectId: projectId == 'all' ? null : projectId));
   }
 
   void _initializeRealtime() {
@@ -142,7 +161,7 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
         table: 'feedback_items',
         callback: (payload) {
           _handleRealtimeNotification(payload);
-          loadFeedback(projectId: _selectedProjectId, silent: true);
+          unawaited(loadFeedback(projectId: _selectedProjectId, silent: true));
         },
       )
       ..subscribe();
@@ -161,9 +180,11 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
 
     if (payload.eventType == PostgresChangeEvent.insert &&
         createdBy != currentUserId) {
-      NotificationService.instance.showFeedbackNotification(
-        title: 'New feedback submitted',
-        body: newRecord['title'] as String? ?? 'A new issue was reported.',
+      unawaited(
+        NotificationService.instance.showFeedbackNotification(
+          title: 'New feedback submitted',
+          body: newRecord['title'] as String? ?? 'A new issue was reported.',
+        ),
       );
       return;
     }
@@ -171,10 +192,13 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
     if (payload.eventType == PostgresChangeEvent.update &&
         newRecord['status'] != payload.oldRecord['status'] &&
         createdBy == currentUserId) {
-      NotificationService.instance.showFeedbackNotification(
-        title: 'Feedback status updated',
-        body:
-            '${newRecord['title'] as String? ?? 'Your feedback'} is now ${_formatStatus(newRecord['status'] as String?)}.',
+      final title = newRecord['title'] as String? ?? 'Your feedback';
+      final status = _formatStatus(newRecord['status'] as String?);
+      unawaited(
+        NotificationService.instance.showFeedbackNotification(
+          title: 'Feedback status updated',
+          body: '$title is now $status.',
+        ),
       );
     }
   }
@@ -190,10 +214,22 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
     }
   }
 
+  String _localizedMessage({
+    required String fallback,
+    required String Function(AppLocalizations l10n) selector,
+  }) {
+    final context = GlobalSnackBar.scaffoldMessengerKey.currentContext;
+    if (context == null) {
+      return fallback;
+    }
+
+    return selector(context.l10n);
+  }
+
   @override
   void dispose() {
     if (_channel != null) {
-      supabase.removeChannel(_channel!);
+      unawaited(supabase.removeChannel(_channel!));
     }
     super.dispose();
   }

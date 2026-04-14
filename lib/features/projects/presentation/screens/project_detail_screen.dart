@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
 import 'package:feedback_to_vfd/features/projects/domain/entities/project_entity.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/widgets/assign_member_dialog.dart';
+import 'package:feedback_to_vfd/features/projects/presentation/widgets/project_detail_hero_card.dart';
+import 'package:feedback_to_vfd/features/projects/presentation/widgets/project_members_section.dart';
 import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 class ProjectDetailScreen extends StatefulWidget {
@@ -21,7 +26,9 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<ProjectsProvider>().loadProjectMembers(widget.project.id);
+      unawaited(
+        context.read<ProjectsProvider>().loadProjectMembers(widget.project.id),
+      );
     });
   }
 
@@ -33,144 +40,40 @@ class _ProjectDetailScreenState extends State<ProjectDetailScreen> {
       appBar: AppBar(
         title: Text(widget.project.name),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildInfoCard(context),
-            24.vertSpacing,
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: Consumer<ProjectsProvider>(
+        builder: (context, provider, _) {
+          return SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Members',
-                  style: context.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
+                  context.l10n.projectDetailOverviewTitle,
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                if (isAdmin)
-                  TextButton.icon(
-                    onPressed: () => _showAssignMemberDialog(context),
-                    icon: const Icon(Icons.add),
-                    label: const Text('Assign'),
-                  ),
+                10.vertSpacing,
+                ProjectDetailHeroCard(project: widget.project),
+                22.vertSpacing,
+                ProjectMembersSection(
+                  members: provider.currentProjectMembers,
+                  isLoading: provider.isLoading,
+                  canAssign: isAdmin,
+                  onAssign: () {
+                    unawaited(_showAssignMemberDialog(context));
+                  },
+                ),
               ],
             ),
-            8.vertSpacing,
-            _buildMembersList(),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInfoCard(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Description',
-              style: context.textTheme.bodySmall?.copyWith(color: Colors.grey),
-            ),
-            8.vertSpacing,
-            Text(
-              widget.project.description ?? 'No description provided.',
-              style: context.textTheme.bodyLarge,
-            ),
-            16.vertSpacing,
-            Row(
-              children: [
-                _buildChip('Status', widget.project.status.toUpperCase()),
-                16.horizSpacing,
-                _buildChip('Created At', _formatDate(widget.project.createdAt)),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildChip(String label, String value) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-        Text(value, style: const TextStyle(fontWeight: FontWeight.bold)),
-      ],
-    );
-  }
-
-  Widget _buildMembersList() {
-    return Consumer<ProjectsProvider>(
-      builder: (context, provider, _) {
-        if (provider.isLoading && provider.currentProjectMembers.isEmpty) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        if (provider.currentProjectMembers.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.symmetric(vertical: 20),
-            child: Center(child: Text('No members assigned yet')),
           );
-        }
-
-        return ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: provider.currentProjectMembers.length,
-          itemBuilder: (context, index) {
-            final member = provider.currentProjectMembers[index];
-            return Card(
-              margin: const EdgeInsets.only(bottom: 8),
-              child: ListTile(
-                leading: CircleAvatar(
-                  child: Text(
-                    member.userName?.isNotEmpty == true
-                        ? member.userName![0]
-                        : '?',
-                  ),
-                ),
-                title: Text(member.userName ?? member.userId),
-                subtitle: Text(member.userEmail ?? ''),
-                trailing: Chip(
-                  label: Text(
-                    member.role.toUpperCase(),
-                    style: const TextStyle(fontSize: 10),
-                  ),
-                  backgroundColor: _getRoleColor(member.role).withOpacity(0.1),
-                  side: BorderSide(color: _getRoleColor(member.role)),
-                ),
-              ),
-            );
-          },
-        );
-      },
+        },
+      ),
     );
   }
 
-  Color _getRoleColor(String role) {
-    switch (role.toLowerCase()) {
-      case 'manager':
-        return Colors.blue;
-      case 'viewer':
-        return Colors.green;
-      default:
-        return Colors.orange;
-    }
-  }
-
-  String _formatDate(DateTime? date) {
-    if (date == null) return 'N/A';
-    return '${date.day}/${date.month}/${date.year}';
-  }
-
-  void _showAssignMemberDialog(BuildContext context) {
-    showDialog<void>(
+  Future<void> _showAssignMemberDialog(BuildContext context) {
+    return showDialog<void>(
       context: context,
       builder: (context) => AssignMemberDialog(projectId: widget.project.id),
     );
