@@ -16,6 +16,12 @@ class FeedbackModel extends FeedbackEntity {
     required super.updatedAt,
     super.assignedTo,
     super.resolvedAt,
+    super.mediaBucket,
+    super.mediaPath,
+    super.mediaFileName,
+    super.mediaMimeType,
+    super.mediaSizeBytes,
+    super.mediaUrl,
   });
 
   factory FeedbackModel.fromJson(Map<String, dynamic> json) {
@@ -39,6 +45,12 @@ class FeedbackModel extends FeedbackEntity {
       resolvedAt: json['resolved_at'] == null
           ? null
           : DateTime.parse(json['resolved_at'] as String),
+      mediaBucket: json['media_bucket'] as String?,
+      mediaPath: json['media_path'] as String?,
+      mediaFileName: json['media_file_name'] as String?,
+      mediaMimeType: json['media_mime_type'] as String?,
+      mediaSizeBytes: json['media_size'] as int?,
+      mediaUrl: json['media_url'] as String?,
     );
   }
 }

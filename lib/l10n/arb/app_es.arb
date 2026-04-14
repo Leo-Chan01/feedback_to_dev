@@ -312,6 +312,18 @@
     "@feedbackFormVoiceHint": {
         "description": "Texto de ayuda mostrado en el panel de feedback por voz"
     },
+    "feedbackFormVoiceRecording": "La grabación está en curso. Toca detener cuando termines.",
+    "@feedbackFormVoiceRecording": {
+        "description": "Mensaje mostrado mientras la grabación de voz está activa"
+    },
+    "feedbackFormVoiceRecordAction": "Empezar a grabar",
+    "@feedbackFormVoiceRecordAction": {
+        "description": "Acción principal para comenzar a grabar voz"
+    },
+    "feedbackFormVoiceStopAction": "Detener grabación",
+    "@feedbackFormVoiceStopAction": {
+        "description": "Acción principal para detener la grabación de voz"
+    },
     "feedbackFormMediaVideoTitle": "Feedback en video",
     "@feedbackFormMediaVideoTitle": {
         "description": "Título del panel de feedback en video"
@@ -332,8 +344,24 @@
     "@feedbackFormMediaGalleryMeta": {
         "description": "Texto de ayuda mostrado en el panel de feedback con imágenes"
     },
+    "feedbackFormMediaVideoAction": "Grabar video",
+    "@feedbackFormMediaVideoAction": {
+        "description": "Acción principal para capturar un video de feedback"
+    },
+    "feedbackFormMediaGalleryAction": "Elegir imagen",
+    "@feedbackFormMediaGalleryAction": {
+        "description": "Acción principal para seleccionar una imagen para el feedback"
+    },
     "feedbackFormMediaComingSoon": "Este tipo de feedback ya vuelve a estar disponible, y el flujo de captura directa se conectará a continuación. Describe abajo el problema para que pueda rastrearse desde ya.",
     "@feedbackFormMediaComingSoon": {
         "description": "Texto de ayuda mostrado en paneles multimedia mientras el flujo directo aún no está conectado"
+    },
+    "feedbackFormAttachmentRequiredMessage": "Añade el archivo multimedia seleccionado antes de enviar este feedback.",
+    "@feedbackFormAttachmentRequiredMessage": {
+        "description": "Mensaje de validación mostrado cuando un tipo de feedback multimedia no tiene archivo adjunto"
+    },
+    "feedbackSummaryOpenAttachment": "Abrir adjunto",
+    "@feedbackSummaryOpenAttachment": {
+        "description": "Acción para abrir un adjunto desde la lista de feedback"
     }
 }

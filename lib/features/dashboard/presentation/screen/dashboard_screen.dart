@@ -1,13 +1,14 @@
-import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
+import 'dart:async';
+
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
-import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
-import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_provider.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/screen/feedback_form_screen.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/feedback_summary_list.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/project_filter.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/stats_grid.dart';
-import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/welcome_header.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
+import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_provider.dart';
+import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
 import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
 import 'package:provider/provider.dart';
@@ -29,140 +30,153 @@ class _DashboardScreenState extends State<DashboardScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<ProjectsProvider>().loadProjects();
-      context.read<FeedbackProvider>().loadFeedback();
+      unawaited(context.read<ProjectsProvider>().loadProjects());
+      unawaited(context.read<FeedbackProvider>().loadFeedback());
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Consumer3<AuthProvider, ProjectsProvider, FeedbackProvider>(
-      builder: (context, authProvider, projectsProvider, feedbackProvider, child) {
-        final user = authProvider.currentUser;
-        final isAdmin = user?.role == 'admin';
-        final projectNames = <String>[
-          'All Projects',
-          ...projectsProvider.projects.map((project) => project.name),
-        ];
-        final feedbackItems = feedbackProvider.feedbackItems
-            .map(_toFeedbackItem)
-            .toList();
+      builder:
+          (
+            context,
+            authProvider,
+            projectsProvider,
+            feedbackProvider,
+            child,
+          ) {
+            final user = authProvider.currentUser;
+            final isAdmin = user?.role == 'admin';
+            final projectNames = <String>[
+              ...projectsProvider.projects.map((project) => project.name),
+            ];
+            final feedbackItems = feedbackProvider.feedbackItems
+                .map(_toFeedbackItem)
+                .toList();
 
-        return Scaffold(
-          body: SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  WelcomeHeader(userName: user?.name ?? 'User'),
-                  if (isAdmin)
-                    StatsGrid(
-                      totalFeedback: feedbackProvider.totalFeedback,
-                      pending: feedbackProvider.pendingCount,
-                      inProgress: feedbackProvider.inProgressCount,
-                      resolved: feedbackProvider.resolvedCount,
-                    ),
-
-                  if (!isAdmin) ...[
-                    20.vertSpacing,
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      child: Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.all(20.w),
-                        decoration: BoxDecoration(
-                          color: AppColors.yfdGrey06,
-                          borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(color: AppColors.yfdGrey04),
+            return Scaffold(
+              body: SafeArea(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      WelcomeHeader(userName: user?.name ?? 'User'),
+                      if (isAdmin)
+                        StatsGrid(
+                          totalFeedback: feedbackProvider.totalFeedback,
+                          pending: feedbackProvider.pendingCount,
+                          inProgress: feedbackProvider.inProgressCount,
+                          resolved: feedbackProvider.resolvedCount,
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Report an issue',
-                              style: 18.w600.copyWith(
-                                color: AppColors.yfdWhite,
-                              ),
+
+                      if (!isAdmin) ...[
+                        20.vertSpacing,
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 20.w),
+                          child: Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.all(20.w),
+                            decoration: BoxDecoration(
+                              color: AppColors.yfdGrey06,
+                              borderRadius: BorderRadius.circular(16.r),
+                              border: Border.all(color: AppColors.yfdGrey04),
                             ),
-                            8.vertSpacing,
-                            Text(
-                              'Send a clear description of the problem you found and track its status here.',
-                              style: 12.w400.copyWith(
-                                color: AppColors.yfdDarkGrey03,
-                              ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Report an issue',
+                                  style: 18.w600.copyWith(
+                                    color: AppColors.yfdWhite,
+                                  ),
+                                ),
+                                8.vertSpacing,
+                                Text(
+                                  'Send a clear description of the problem '
+                                  'you found and track its status here.',
+                                  style: 12.w400.copyWith(
+                                    color: AppColors.yfdDarkGrey03,
+                                  ),
+                                ),
+                                16.vertSpacing,
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: ElevatedButton(
+                                    onPressed: () => context.goNamed(
+                                      FeedbackFormScreen.name,
+                                    ),
+                                    child: const Text('Open Feedback Form'),
+                                  ),
+                                ),
+                              ],
                             ),
-                            16.vertSpacing,
-                            SizedBox(
-                              width: double.infinity,
-                              child: ElevatedButton(
-                                onPressed: () =>
-                                    context.goNamed(FeedbackFormScreen.name),
-                                child: const Text('Open Feedback Form'),
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
+                      ],
 
-                  24.vertSpacing,
-                  ProjectFilter(
-                    projects: isAdmin
-                        ? projectNames
-                        : projectsProvider.projects
-                              .map((project) => project.name)
-                              .toList(),
-                    selectedProject: selectedProject,
-                    onProjectSelected: (project) {
-                      setState(() {
-                        selectedProject = project;
-                      });
+                      24.vertSpacing,
+                      ProjectFilter(
+                        projects: isAdmin
+                            ? projectNames
+                            : projectsProvider.projects
+                                  .map((project) => project.name)
+                                  .toList(),
+                        selectedProject: selectedProject,
+                        onProjectSelected: (project) {
+                          setState(() {
+                            selectedProject = project;
+                          });
 
-                      final selectedProjectEntity = projectsProvider.projects
-                          .where((item) => item.name == project)
-                          .cast<dynamic>()
-                          .firstWhere(
-                            (_) => true,
-                            orElse: () => null,
+                          String? matchingProjectId;
+                          for (final item in projectsProvider.projects) {
+                            if (item.name == project) {
+                              matchingProjectId = item.id;
+                              break;
+                            }
+                          }
+
+                          feedbackProvider.setSelectedProject(
+                            project == 'All Projects'
+                                ? 'all'
+                                : matchingProjectId,
                           );
-
-                      feedbackProvider.setSelectedProject(
-                        project == 'All Projects'
-                            ? 'all'
-                            : selectedProjectEntity?.id as String?,
-                      );
-                    },
-                  ),
-
-                  24.vertSpacing,
-                  if (feedbackProvider.isLoading && feedbackItems.isEmpty)
-                    const Center(child: CircularProgressIndicator.adaptive())
-                  else if (feedbackItems.isEmpty)
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 20.w),
-                      child: Text(
-                        'No feedback has been submitted yet.',
-                        style: 14.w400.copyWith(color: AppColors.yfdDarkGrey03),
+                        },
                       ),
-                    )
-                  else
-                    FeedbackSummaryList(
-                      feedbacks: feedbackItems,
-                      canUpdateStatus: isAdmin,
-                      onStatusChanged: isAdmin
-                          ? (feedback, status) => feedbackProvider.updateStatus(
-                              feedback.id,
-                              status,
-                            )
-                          : null,
-                    ),
-                ],
+
+                      24.vertSpacing,
+                      if (feedbackProvider.isLoading && feedbackItems.isEmpty)
+                        const Center(
+                          child: CircularProgressIndicator.adaptive(),
+                        )
+                      else if (feedbackItems.isEmpty)
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 20.w),
+                          child: Text(
+                            'No feedback has been submitted yet.',
+                            style: 14.w400.copyWith(
+                              color: AppColors.yfdDarkGrey03,
+                            ),
+                          ),
+                        )
+                      else
+                        FeedbackSummaryList(
+                          feedbacks: feedbackItems,
+                          canUpdateStatus: isAdmin,
+                          onStatusChanged: isAdmin
+                              ? (feedback, status) =>
+                                    feedbackProvider.updateStatus(
+                                      feedback.id,
+                                      status,
+                                    )
+                              : null,
+                        ),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        );
-      },
+            );
+          },
     );
   }
 
@@ -177,6 +191,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       statusLabel: statusMeta.label,
       statusColor: statusMeta.color,
       icon: statusMeta.icon,
+      mediaUrl: feedback.mediaUrl,
+      mediaFileName: feedback.mediaFileName,
     );
   }
 

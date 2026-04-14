@@ -3,6 +3,7 @@ import 'package:feedback_to_vfd/core/utils/custom_log_file.dart';
 import 'package:feedback_to_vfd/core/utils/failures.dart';
 import 'package:feedback_to_vfd/features/feedback/data/data_sources/feedback_api_service.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_media_attachment.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/repository/feedback_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -30,6 +31,7 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
     required String description,
     required String type,
     required String priority,
+    FeedbackMediaAttachment? attachment,
   }) async {
     try {
       final feedback = await apiService.createFeedback(
@@ -38,6 +40,7 @@ class FeedbackRepositoryImpl implements FeedbackRepository {
         description: description,
         type: type,
         priority: priority,
+        attachment: attachment,
       );
       return Right(feedback);
     } on PostgrestException catch (error, stackTrace) {

@@ -1,15 +1,22 @@
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_media_attachment.dart';
 import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
 
 class MediaUploadWidget extends StatelessWidget {
   const MediaUploadWidget({
     required this.type,
+    required this.selectedAttachment,
+    required this.isProcessing,
+    required this.onPickMedia,
     required this.onClear,
     super.key,
   });
 
   final String type;
+  final FeedbackMediaAttachment? selectedAttachment;
+  final bool isProcessing;
+  final Future<void> Function() onPickMedia;
   final VoidCallback onClear;
 
   @override
@@ -68,10 +75,15 @@ class MediaUploadWidget extends StatelessWidget {
                   size: 40.w,
                 ),
                 12.vertSpacing,
-                Text(
-                  context.l10n.feedbackFormMediaTapHint,
-                  style: 12.w500.copyWith(color: AppColors.yfdLightGrey08),
-                ),
+                if (isProcessing)
+                  const CircularProgressIndicator.adaptive()
+                else
+                  Text(
+                    selectedAttachment?.fileName ??
+                        context.l10n.feedbackFormMediaTapHint,
+                    style: 12.w500.copyWith(color: AppColors.yfdLightGrey08),
+                    textAlign: TextAlign.center,
+                  ),
                 4.vertSpacing,
                 Text(
                   isVideo
@@ -84,10 +96,29 @@ class MediaUploadWidget extends StatelessWidget {
             ),
           ),
           16.vertSpacing,
-          Text(
-            context.l10n.feedbackFormMediaComingSoon,
-            style: 12.w400.copyWith(color: AppColors.yfdDarkGrey03),
-            textAlign: TextAlign.center,
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton(
+              onPressed: isProcessing
+                  ? null
+                  : () {
+                      onPickMedia();
+                    },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.yfdPrimary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                padding: EdgeInsets.symmetric(vertical: 16.h),
+                elevation: 0,
+              ),
+              child: Text(
+                isVideo
+                    ? context.l10n.feedbackFormMediaVideoAction
+                    : context.l10n.feedbackFormMediaGalleryAction,
+                style: 14.bold.copyWith(color: AppColors.yfdWhite),
+              ),
+            ),
           ),
         ],
       ),

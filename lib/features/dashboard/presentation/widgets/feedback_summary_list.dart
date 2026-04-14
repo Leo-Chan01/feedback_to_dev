@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:feedback_to_vfd/core/helpers/extensions/num_extension.dart';
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
+import 'package:feedback_to_vfd/l10n/l10n.dart';
 import 'package:feedback_to_vfd/shared/configs/theme/colors.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class FeedbackSummaryList extends StatelessWidget {
   const FeedbackSummaryList({
@@ -87,6 +91,26 @@ class FeedbackSummaryList extends StatelessWidget {
                             color: AppColors.yfdDarkGrey03,
                           ),
                         ),
+                        if (feedback.mediaUrl != null) ...[
+                          8.vertSpacing,
+                          GestureDetector(
+                            onTap: () {
+                              unawaited(
+                                launchUrl(
+                                  Uri.parse(feedback.mediaUrl!),
+                                  mode: LaunchMode.externalApplication,
+                                ),
+                              );
+                            },
+                            child: Text(
+                              feedback.mediaFileName ??
+                                  context.l10n.feedbackSummaryOpenAttachment,
+                              style: 12.w600.copyWith(
+                                color: AppColors.yfdPrimary,
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -175,6 +199,8 @@ class FeedbackItem {
     required this.statusLabel,
     required this.statusColor,
     required this.icon,
+    this.mediaUrl,
+    this.mediaFileName,
   });
   final String id;
   final String title;
@@ -184,4 +210,6 @@ class FeedbackItem {
   final String statusLabel;
   final Color statusColor;
   final IconData icon;
+  final String? mediaUrl;
+  final String? mediaFileName;
 }

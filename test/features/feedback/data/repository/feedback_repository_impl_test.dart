@@ -2,6 +2,7 @@ import 'package:feedback_to_vfd/features/feedback/data/data_sources/feedback_api
 import 'package:feedback_to_vfd/features/feedback/data/models/feedback_model.dart';
 import 'package:feedback_to_vfd/features/feedback/data/repository/feedback_repository_impl.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_media_attachment.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -68,6 +69,13 @@ void main() {
         description: 'The button does not respond.',
         type: 'text',
         priority: 'medium',
+        attachment: const FeedbackMediaAttachment(
+          localPath: '/tmp/file.jpg',
+          fileName: 'file.jpg',
+          mediaType: 'gallery',
+          mimeType: 'image/jpeg',
+          sizeBytes: 1200,
+        ),
       );
 
       expect(result.isRight(), isTrue);
@@ -95,6 +103,7 @@ class _FakeFeedbackApiService implements FeedbackApiService {
     required String description,
     required String type,
     required String priority,
+    FeedbackMediaAttachment? attachment,
   }) async {
     if (createFeedbackError != null) {
       throw createFeedbackError!;

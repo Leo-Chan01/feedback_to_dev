@@ -16,6 +16,12 @@ class FeedbackEntity extends Equatable {
     required this.updatedAt,
     this.assignedTo,
     this.resolvedAt,
+    this.mediaBucket,
+    this.mediaPath,
+    this.mediaFileName,
+    this.mediaMimeType,
+    this.mediaSizeBytes,
+    this.mediaUrl,
   });
 
   final String id;
@@ -32,6 +38,12 @@ class FeedbackEntity extends Equatable {
   final DateTime createdAt;
   final DateTime updatedAt;
   final DateTime? resolvedAt;
+  final String? mediaBucket;
+  final String? mediaPath;
+  final String? mediaFileName;
+  final String? mediaMimeType;
+  final int? mediaSizeBytes;
+  final String? mediaUrl;
 
   FeedbackEntity copyWith({
     String? id,
@@ -48,6 +60,12 @@ class FeedbackEntity extends Equatable {
     DateTime? createdAt,
     DateTime? updatedAt,
     DateTime? resolvedAt,
+    String? mediaBucket,
+    String? mediaPath,
+    String? mediaFileName,
+    String? mediaMimeType,
+    int? mediaSizeBytes,
+    String? mediaUrl,
   }) {
     return FeedbackEntity(
       id: id ?? this.id,
@@ -64,6 +82,12 @@ class FeedbackEntity extends Equatable {
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       resolvedAt: resolvedAt ?? this.resolvedAt,
+      mediaBucket: mediaBucket ?? this.mediaBucket,
+      mediaPath: mediaPath ?? this.mediaPath,
+      mediaFileName: mediaFileName ?? this.mediaFileName,
+      mediaMimeType: mediaMimeType ?? this.mediaMimeType,
+      mediaSizeBytes: mediaSizeBytes ?? this.mediaSizeBytes,
+      mediaUrl: mediaUrl ?? this.mediaUrl,
     );
   }
 
@@ -83,5 +107,11 @@ class FeedbackEntity extends Equatable {
     createdAt,
     updatedAt,
     resolvedAt,
+    mediaBucket,
+    mediaPath,
+    mediaFileName,
+    mediaMimeType,
+    mediaSizeBytes,
+    mediaUrl,
   ];
 }

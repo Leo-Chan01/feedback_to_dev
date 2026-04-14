@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:feedback_to_vfd/core/error/provider_error_handling_mixin.dart';
 import 'package:feedback_to_vfd/core/services/notification_service.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_media_attachment.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/create_feedback_usecase.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/get_feedback_usecase.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/update_feedback_status_usecase.dart';
@@ -88,6 +89,7 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
     required String description,
     String type = 'text',
     String priority = 'medium',
+    FeedbackMediaAttachment? attachment,
   }) async {
     _isSubmitting = true;
     _submissionErrorMessage = null;
@@ -100,6 +102,7 @@ class FeedbackProvider extends ChangeNotifier with ProviderErrorHandling {
         description: description,
         type: type,
         priority: priority,
+        attachment: attachment,
       ),
     );
 

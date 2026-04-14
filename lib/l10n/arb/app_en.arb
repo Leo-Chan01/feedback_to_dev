@@ -312,6 +312,18 @@
     "@feedbackFormVoiceHint": {
         "description": "Hint text shown on the voice feedback panel"
     },
+    "feedbackFormVoiceRecording": "Recording in progress. Tap stop when you are done.",
+    "@feedbackFormVoiceRecording": {
+        "description": "Message shown while a voice recording is active"
+    },
+    "feedbackFormVoiceRecordAction": "Start Recording",
+    "@feedbackFormVoiceRecordAction": {
+        "description": "Primary action to start voice recording"
+    },
+    "feedbackFormVoiceStopAction": "Stop Recording",
+    "@feedbackFormVoiceStopAction": {
+        "description": "Primary action to stop voice recording"
+    },
     "feedbackFormMediaVideoTitle": "Video feedback",
     "@feedbackFormMediaVideoTitle": {
         "description": "Title for the video feedback panel"
@@ -332,8 +344,24 @@
     "@feedbackFormMediaGalleryMeta": {
         "description": "Helper text shown in the gallery feedback panel"
     },
+    "feedbackFormMediaVideoAction": "Record Video",
+    "@feedbackFormMediaVideoAction": {
+        "description": "Primary action to capture a feedback video"
+    },
+    "feedbackFormMediaGalleryAction": "Choose Image",
+    "@feedbackFormMediaGalleryAction": {
+        "description": "Primary action to select an image for feedback"
+    },
     "feedbackFormMediaComingSoon": "This feedback type is selected again, and the direct capture flow will be wired next. Please describe the issue below so it can still be tracked.",
     "@feedbackFormMediaComingSoon": {
         "description": "Helper text shown in media panels while direct upload or recording is not wired yet"
+    },
+    "feedbackFormAttachmentRequiredMessage": "Add the selected media before submitting this feedback.",
+    "@feedbackFormAttachmentRequiredMessage": {
+        "description": "Validation message shown when a media feedback type has no attachment"
+    },
+    "feedbackSummaryOpenAttachment": "Open attachment",
+    "@feedbackSummaryOpenAttachment": {
+        "description": "Call to action to open a feedback attachment from the summary list"
     }
 }

@@ -1,9 +1,11 @@
 import 'package:feedback_to_vfd/features/feedback/data/data_sources/feedback_api_service.dart';
+import 'package:feedback_to_vfd/features/feedback/data/data_sources/feedback_media_service.dart';
 import 'package:feedback_to_vfd/features/feedback/data/repository/feedback_repository_impl.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/repository/feedback_repository.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/create_feedback_usecase.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/get_feedback_usecase.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/usecases/update_feedback_status_usecase.dart';
+import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_composer_provider.dart';
 import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_provider.dart';
 import 'package:feedback_to_vfd/features/projects/data/data_sources/projects_api_service.dart';
 import 'package:feedback_to_vfd/features/projects/data/repository/projects_repository_impl.dart';
@@ -45,6 +47,9 @@ Future<void> getDependencies() async {
     )
     ..registerLazySingleton<FeedbackApiService>(
       () => FeedbackApiServiceImpl(sl()),
+    )
+    ..registerLazySingleton<FeedbackMediaService>(
+      FeedbackMediaServiceImpl.new,
     )
     // Repositories
     ..registerLazySingleton<AuthRepository>(
@@ -103,6 +108,11 @@ Future<void> getDependencies() async {
         createFeedbackUsecase: sl(),
         updateFeedbackStatusUsecase: sl(),
         supabase: sl(),
+      ),
+    )
+    ..registerLazySingleton(
+      () => FeedbackComposerProvider(
+        mediaService: sl(),
       ),
     );
 }
