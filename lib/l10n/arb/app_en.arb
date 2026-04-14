@@ -336,7 +336,7 @@
     "@feedbackFormMediaTapHint": {
         "description": "Hint text shown in the media panel"
     },
-    "feedbackFormMediaVideoMeta": "Video capture is being restored. Add the issue details below for now.",
+    "feedbackFormMediaVideoMeta": "Choose a video from your gallery that clearly shows the issue.",
     "@feedbackFormMediaVideoMeta": {
         "description": "Helper text shown in the video feedback panel"
     },
@@ -344,7 +344,7 @@
     "@feedbackFormMediaGalleryMeta": {
         "description": "Helper text shown in the gallery feedback panel"
     },
-    "feedbackFormMediaVideoAction": "Record Video",
+    "feedbackFormMediaVideoAction": "Choose Video",
     "@feedbackFormMediaVideoAction": {
         "description": "Primary action to capture a feedback video"
     },
@@ -359,6 +359,134 @@
     "feedbackFormAttachmentRequiredMessage": "Add the selected media before submitting this feedback.",
     "@feedbackFormAttachmentRequiredMessage": {
         "description": "Validation message shown when a media feedback type has no attachment"
+    },
+    "feedbackSummaryViewDetails": "Tap to view full details",
+    "@feedbackSummaryViewDetails": {
+        "description": "Hint shown on a feedback card to open its detail view"
+    },
+    "feedbackDetailTitle": "Feedback Details",
+    "@feedbackDetailTitle": {
+        "description": "Title of the feedback detail screen"
+    },
+    "feedbackDetailDescriptionTitle": "Description",
+    "@feedbackDetailDescriptionTitle": {
+        "description": "Section title for the feedback description"
+    },
+    "feedbackDetailAttachmentTitle": "Attachment",
+    "@feedbackDetailAttachmentTitle": {
+        "description": "Section title for the feedback attachment area"
+    },
+    "feedbackDetailOpenExternal": "Open externally",
+    "@feedbackDetailOpenExternal": {
+        "description": "Action used to open a feedback attachment in another app"
+    },
+    "feedbackDetailSubmittedBy": "Submitted by",
+    "@feedbackDetailSubmittedBy": {
+        "description": "Label for who submitted the feedback"
+    },
+    "feedbackDetailSubmittedAt": "Submitted",
+    "@feedbackDetailSubmittedAt": {
+        "description": "Label for when feedback was submitted"
+    },
+    "feedbackDetailUpdatedAt": "Updated",
+    "@feedbackDetailUpdatedAt": {
+        "description": "Label for when feedback was last updated"
+    },
+    "feedbackDetailProject": "Project",
+    "@feedbackDetailProject": {
+        "description": "Label for the feedback project"
+    },
+    "feedbackDetailStatus": "Status",
+    "@feedbackDetailStatus": {
+        "description": "Label for the feedback status"
+    },
+    "feedbackDetailPriority": "Priority",
+    "@feedbackDetailPriority": {
+        "description": "Label for the feedback priority"
+    },
+    "feedbackDetailType": "Type",
+    "@feedbackDetailType": {
+        "description": "Label for the feedback type"
+    },
+    "feedbackStatusPending": "Pending",
+    "@feedbackStatusPending": {
+        "description": "Display label for pending feedback"
+    },
+    "feedbackStatusInProgress": "In Progress",
+    "@feedbackStatusInProgress": {
+        "description": "Display label for feedback in progress"
+    },
+    "feedbackStatusResolved": "Resolved",
+    "@feedbackStatusResolved": {
+        "description": "Display label for resolved feedback"
+    },
+    "feedbackPriorityLow": "Low",
+    "@feedbackPriorityLow": {
+        "description": "Display label for low priority feedback"
+    },
+    "feedbackPriorityMedium": "Medium",
+    "@feedbackPriorityMedium": {
+        "description": "Display label for medium priority feedback"
+    },
+    "feedbackPriorityHigh": "High",
+    "@feedbackPriorityHigh": {
+        "description": "Display label for high priority feedback"
+    },
+    "feedbackPriorityCritical": "Critical",
+    "@feedbackPriorityCritical": {
+        "description": "Display label for critical priority feedback"
+    },
+    "feedbackDetailAudioReady": "Ready to play",
+    "@feedbackDetailAudioReady": {
+        "description": "Status label shown when an audio attachment is ready"
+    },
+    "feedbackDetailAudioLoading": "Loading audio...",
+    "@feedbackDetailAudioLoading": {
+        "description": "Status label shown while an audio attachment loads"
+    },
+    "feedbackDetailAudioError": "This audio attachment could not be played.",
+    "@feedbackDetailAudioError": {
+        "description": "Error shown when audio playback fails"
+    },
+    "feedbackDetailAudioPlay": "Play recording",
+    "@feedbackDetailAudioPlay": {
+        "description": "Action label to start audio playback"
+    },
+    "feedbackDetailAudioPause": "Pause recording",
+    "@feedbackDetailAudioPause": {
+        "description": "Action label to pause audio playback"
+    },
+    "feedbackDetailVideoError": "This video attachment could not be loaded.",
+    "@feedbackDetailVideoError": {
+        "description": "Error shown when video playback fails"
+    },
+    "feedbackVideoRecorderTitle": "Record feedback video",
+    "@feedbackVideoRecorderTitle": {
+        "description": "Title shown on the dedicated video recorder screen"
+    },
+    "feedbackVideoRecorderHint": "Capture the problem directly from the camera, then tap stop to attach it.",
+    "@feedbackVideoRecorderHint": {
+        "description": "Helper text shown on the dedicated video recorder screen"
+    },
+    "feedbackVideoRecorderInitializing": "Starting camera...",
+    "@feedbackVideoRecorderInitializing": {
+        "description": "Status text shown while the video recorder camera initializes"
+    },
+    "feedbackVideoRecorderUnavailable": "The camera could not be opened right now.",
+    "@feedbackVideoRecorderUnavailable": {
+        "description": "Error message shown when the video recorder camera fails to initialize"
+    },
+    "feedbackVideoRecorderStart": "Start recording",
+    "@feedbackVideoRecorderStart": {
+        "description": "Primary action to begin recording a feedback video"
+    },
+    "feedbackVideoRecorderStop": "Stop recording",
+    "@feedbackVideoRecorderStop": {
+        "description": "Primary action to stop recording a feedback video"
+    },
+    "feedbackVideoRecorderSwitchCamera": "Switch camera",
+    "@feedbackVideoRecorderSwitchCamera": {
+        "description": "Action to switch between front and back cameras on the video recorder screen"
     },
     "feedbackSummaryOpenAttachment": "Open attachment",
     "@feedbackSummaryOpenAttachment": {

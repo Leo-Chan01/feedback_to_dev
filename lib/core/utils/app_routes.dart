@@ -1,6 +1,8 @@
 import 'package:feedback_to_vfd/core/utils/ui_component_exports.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/screen/dashboard_screen.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/screen/feedback_form_screen.dart';
+import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
+import 'package:feedback_to_vfd/features/feedback/presentation/screens/feedback_detail_screen.dart';
 import 'package:feedback_to_vfd/features/main/presentation/screen/main_screen.dart';
 import 'package:feedback_to_vfd/features/onboarding/splash_screen.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/screens/projects_screen.dart';
@@ -49,6 +51,22 @@ class AppRoutes {
                 path: DashboardScreen.path,
                 name: DashboardScreen.name,
                 builder: (context, state) => const DashboardScreen(),
+                routes: [
+                  GoRoute(
+                    path: FeedbackDetailScreen.path,
+                    name: FeedbackDetailScreen.name,
+                    builder: (context, state) {
+                      final feedback = state.extra;
+                      if (feedback is! FeedbackEntity) {
+                        throw ArgumentError(
+                          'FeedbackDetailScreen requires a FeedbackEntity.',
+                        );
+                      }
+
+                      return FeedbackDetailScreen(feedback: feedback);
+                    },
+                  ),
+                ],
               ),
             ],
           ),

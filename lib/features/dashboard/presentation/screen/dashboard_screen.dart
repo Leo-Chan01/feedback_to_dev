@@ -7,6 +7,7 @@ import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/project_
 import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/stats_grid.dart';
 import 'package:feedback_to_vfd/features/dashboard/presentation/widgets/welcome_header.dart';
 import 'package:feedback_to_vfd/features/feedback/domain/entities/feedback_entity.dart';
+import 'package:feedback_to_vfd/features/feedback/presentation/screens/feedback_detail_screen.dart';
 import 'package:feedback_to_vfd/features/feedback/presentation/provider/feedback_provider.dart';
 import 'package:feedback_to_vfd/features/projects/presentation/provider/projects_provider.dart';
 import 'package:feedback_to_vfd/features/users/presentation/provider/auth_provider.dart';
@@ -163,6 +164,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         FeedbackSummaryList(
                           feedbacks: feedbackItems,
                           canUpdateStatus: isAdmin,
+                          onFeedbackTap: (feedback) {
+                            context.pushNamed(
+                              FeedbackDetailScreen.name,
+                              extra: feedback,
+                            );
+                          },
                           onStatusChanged: isAdmin
                               ? (feedback, status) =>
                                     feedbackProvider.updateStatus(
@@ -183,6 +190,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   FeedbackItem _toFeedbackItem(FeedbackEntity feedback) {
     final statusMeta = _statusMeta(feedback.status);
     return FeedbackItem(
+      feedback: feedback,
       id: feedback.id,
       title: feedback.title,
       projectName: feedback.projectName,
@@ -192,6 +200,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       statusColor: statusMeta.color,
       icon: statusMeta.icon,
       mediaUrl: feedback.mediaUrl,
+      mediaMimeType: feedback.mediaMimeType,
       mediaFileName: feedback.mediaFileName,
     );
   }

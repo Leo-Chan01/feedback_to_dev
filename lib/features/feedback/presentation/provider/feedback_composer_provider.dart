@@ -43,7 +43,7 @@ class FeedbackComposerProvider extends ChangeNotifier {
     }
 
     if (_selectedType == 'video') {
-      await _recordVideo();
+      await _pickGalleryVideo();
     }
   }
 
@@ -86,13 +86,13 @@ class FeedbackComposerProvider extends ChangeNotifier {
     }, context: 'pickGalleryImage');
   }
 
-  Future<void> _recordVideo() async {
+  Future<void> _pickGalleryVideo() async {
     await _runBusyOperation(() async {
       final attachment = await mediaService.recordVideo();
       if (attachment != null) {
         await _replaceAttachment(attachment);
       }
-    }, context: 'recordVideo');
+    }, context: 'pickGalleryVideo');
   }
 
   Future<bool> _startVoiceRecording() async {

@@ -118,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) {
       GlobalSnackBar.showInfo('Clear Errors before proceeding');
     } else {
-      await provider.logIn(accessIdController.text);
+      await provider.logIn(accessIdController.text.toUpperCase().trim());
     }
   }
 }

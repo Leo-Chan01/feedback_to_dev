@@ -42,7 +42,7 @@ class FeedbackMediaServiceImpl implements FeedbackMediaService {
   @override
   Future<FeedbackMediaAttachment?> recordVideo() async {
     final pickedFile = await _imagePicker.pickVideo(
-      source: ImageSource.camera,
+      source: ImageSource.gallery,
       maxDuration: const Duration(minutes: 2),
     );
 

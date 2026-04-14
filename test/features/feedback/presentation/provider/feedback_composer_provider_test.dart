@@ -48,16 +48,41 @@ void main() {
       expect(provider.selectedAttachment, attachment);
       expect(provider.isRecording, isFalse);
     });
+
+    test(
+      'selects gallery video attachment when video media is chosen',
+      () async {
+        const attachment = FeedbackMediaAttachment(
+          localPath: '/tmp/clip.mp4',
+          fileName: 'clip.mp4',
+          mediaType: 'video',
+          mimeType: 'video/mp4',
+          sizeBytes: 4096,
+        );
+
+        final provider = FeedbackComposerProvider(
+          mediaService: _FakeFeedbackMediaService(videoAttachment: attachment),
+        );
+
+        await provider.selectType('video');
+        await provider.attachForSelectedType();
+
+        expect(provider.selectedType, 'video');
+        expect(provider.selectedAttachment, attachment);
+      },
+    );
   });
 }
 
 class _FakeFeedbackMediaService implements FeedbackMediaService {
   _FakeFeedbackMediaService({
     this.galleryAttachment,
+    this.videoAttachment,
     this.voiceAttachment,
   });
 
   final FeedbackMediaAttachment? galleryAttachment;
+  final FeedbackMediaAttachment? videoAttachment;
   final FeedbackMediaAttachment? voiceAttachment;
 
   @override
@@ -73,7 +98,7 @@ class _FakeFeedbackMediaService implements FeedbackMediaService {
 
   @override
   Future<FeedbackMediaAttachment?> recordVideo() async {
-    return null;
+    return videoAttachment;
   }
 
   @override

@@ -336,7 +336,7 @@
     "@feedbackFormMediaTapHint": {
         "description": "Texto de ayuda mostrado en el panel multimedia"
     },
-    "feedbackFormMediaVideoMeta": "La captura de video se está restaurando. Añade abajo los detalles del problema por ahora.",
+    "feedbackFormMediaVideoMeta": "Elige un video de tu galería que muestre claramente el problema.",
     "@feedbackFormMediaVideoMeta": {
         "description": "Texto de ayuda mostrado en el panel de feedback en video"
     },
@@ -344,7 +344,7 @@
     "@feedbackFormMediaGalleryMeta": {
         "description": "Texto de ayuda mostrado en el panel de feedback con imágenes"
     },
-    "feedbackFormMediaVideoAction": "Grabar video",
+    "feedbackFormMediaVideoAction": "Elegir video",
     "@feedbackFormMediaVideoAction": {
         "description": "Acción principal para capturar un video de feedback"
     },
@@ -359,6 +359,134 @@
     "feedbackFormAttachmentRequiredMessage": "Añade el archivo multimedia seleccionado antes de enviar este feedback.",
     "@feedbackFormAttachmentRequiredMessage": {
         "description": "Mensaje de validación mostrado cuando un tipo de feedback multimedia no tiene archivo adjunto"
+    },
+    "feedbackSummaryViewDetails": "Toca para ver los detalles completos",
+    "@feedbackSummaryViewDetails": {
+        "description": "Hint shown on a feedback card to open its detail view"
+    },
+    "feedbackDetailTitle": "Detalles del feedback",
+    "@feedbackDetailTitle": {
+        "description": "Title of the feedback detail screen"
+    },
+    "feedbackDetailDescriptionTitle": "Descripción",
+    "@feedbackDetailDescriptionTitle": {
+        "description": "Section title for the feedback description"
+    },
+    "feedbackDetailAttachmentTitle": "Adjunto",
+    "@feedbackDetailAttachmentTitle": {
+        "description": "Section title for the feedback attachment area"
+    },
+    "feedbackDetailOpenExternal": "Abrir externamente",
+    "@feedbackDetailOpenExternal": {
+        "description": "Action used to open a feedback attachment in another app"
+    },
+    "feedbackDetailSubmittedBy": "Enviado por",
+    "@feedbackDetailSubmittedBy": {
+        "description": "Label for who submitted the feedback"
+    },
+    "feedbackDetailSubmittedAt": "Enviado",
+    "@feedbackDetailSubmittedAt": {
+        "description": "Label for when feedback was submitted"
+    },
+    "feedbackDetailUpdatedAt": "Actualizado",
+    "@feedbackDetailUpdatedAt": {
+        "description": "Label for when feedback was last updated"
+    },
+    "feedbackDetailProject": "Proyecto",
+    "@feedbackDetailProject": {
+        "description": "Label for the feedback project"
+    },
+    "feedbackDetailStatus": "Estado",
+    "@feedbackDetailStatus": {
+        "description": "Label for the feedback status"
+    },
+    "feedbackDetailPriority": "Prioridad",
+    "@feedbackDetailPriority": {
+        "description": "Label for the feedback priority"
+    },
+    "feedbackDetailType": "Tipo",
+    "@feedbackDetailType": {
+        "description": "Label for the feedback type"
+    },
+    "feedbackStatusPending": "Pendiente",
+    "@feedbackStatusPending": {
+        "description": "Display label for pending feedback"
+    },
+    "feedbackStatusInProgress": "En progreso",
+    "@feedbackStatusInProgress": {
+        "description": "Display label for feedback in progress"
+    },
+    "feedbackStatusResolved": "Resuelto",
+    "@feedbackStatusResolved": {
+        "description": "Display label for resolved feedback"
+    },
+    "feedbackPriorityLow": "Baja",
+    "@feedbackPriorityLow": {
+        "description": "Display label for low priority feedback"
+    },
+    "feedbackPriorityMedium": "Media",
+    "@feedbackPriorityMedium": {
+        "description": "Display label for medium priority feedback"
+    },
+    "feedbackPriorityHigh": "Alta",
+    "@feedbackPriorityHigh": {
+        "description": "Display label for high priority feedback"
+    },
+    "feedbackPriorityCritical": "Crítica",
+    "@feedbackPriorityCritical": {
+        "description": "Display label for critical priority feedback"
+    },
+    "feedbackDetailAudioReady": "Listo para reproducir",
+    "@feedbackDetailAudioReady": {
+        "description": "Status label shown when an audio attachment is ready"
+    },
+    "feedbackDetailAudioLoading": "Cargando audio...",
+    "@feedbackDetailAudioLoading": {
+        "description": "Status label shown while an audio attachment loads"
+    },
+    "feedbackDetailAudioError": "No se pudo reproducir este audio.",
+    "@feedbackDetailAudioError": {
+        "description": "Error shown when audio playback fails"
+    },
+    "feedbackDetailAudioPlay": "Reproducir grabación",
+    "@feedbackDetailAudioPlay": {
+        "description": "Action label to start audio playback"
+    },
+    "feedbackDetailAudioPause": "Pausar grabación",
+    "@feedbackDetailAudioPause": {
+        "description": "Action label to pause audio playback"
+    },
+    "feedbackDetailVideoError": "No se pudo cargar este video.",
+    "@feedbackDetailVideoError": {
+        "description": "Error shown when video playback fails"
+    },
+    "feedbackVideoRecorderTitle": "Grabar video de feedback",
+    "@feedbackVideoRecorderTitle": {
+        "description": "Title shown on the dedicated video recorder screen"
+    },
+    "feedbackVideoRecorderHint": "Captura el problema directamente con la cámara y luego toca detener para adjuntarlo.",
+    "@feedbackVideoRecorderHint": {
+        "description": "Helper text shown on the dedicated video recorder screen"
+    },
+    "feedbackVideoRecorderInitializing": "Iniciando cámara...",
+    "@feedbackVideoRecorderInitializing": {
+        "description": "Status text shown while the video recorder camera initializes"
+    },
+    "feedbackVideoRecorderUnavailable": "No se pudo abrir la cámara ahora mismo.",
+    "@feedbackVideoRecorderUnavailable": {
+        "description": "Error message shown when the video recorder camera fails to initialize"
+    },
+    "feedbackVideoRecorderStart": "Empezar a grabar",
+    "@feedbackVideoRecorderStart": {
+        "description": "Primary action to begin recording a feedback video"
+    },
+    "feedbackVideoRecorderStop": "Detener grabación",
+    "@feedbackVideoRecorderStop": {
+        "description": "Primary action to stop recording a feedback video"
+    },
+    "feedbackVideoRecorderSwitchCamera": "Cambiar cámara",
+    "@feedbackVideoRecorderSwitchCamera": {
+        "description": "Action to switch between front and back cameras on the video recorder screen"
     },
     "feedbackSummaryOpenAttachment": "Abrir adjunto",
     "@feedbackSummaryOpenAttachment": {
